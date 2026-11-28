@@ -24,7 +24,7 @@ export default function Pagination({
     to,
     total,
 }: PaginationProps) {
-    const { t, isRtl } = useImport();
+    const { tc, isRtl } = useImport();
 
     if (!links?.length || !total) {
         return null;
@@ -123,8 +123,8 @@ export default function Pagination({
 
                 <span className="hidden sm:inline">
                     {isPrevious
-                        ? t('common.previous')
-                        : t('common.next')}
+                        ? tc('previous')
+                        : tc('next')}
                 </span>
             </>
         );
@@ -138,19 +138,19 @@ export default function Pagination({
                 to !== undefined &&
                 total !== undefined ? (
                     <>
-                        {t('common.showing')}{' '}
+                        {tc('showing')}{' '}
                         <span className="font-medium text-gray-900 dark:text-white">
                             {from}
                         </span>{' '}
-                        {t('common.to')}{' '}
+                        {tc('to')}{' '}
                         <span className="font-medium text-gray-900 dark:text-white">
                             {to}
                         </span>{' '}
-                        {t('common.of')}{' '}
+                        {tc('of')}{' '}
                         <span className="font-medium text-gray-900 dark:text-white">
                             {total}
                         </span>{' '}
-                        {t('common.results')}
+                        {tc('results')}
                     </>
                 ) : null}
             </div>

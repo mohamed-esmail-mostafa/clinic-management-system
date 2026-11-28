@@ -7,10 +7,12 @@ import ar from './locales/ar.json'
 // English translations
 import enCommon from './locales/en/common.json'
 import enClinics from './locales/en/clinics.json'
+import enUsers from './locales/en/users.json'
 
 // Arabic translations
 import arCommon from './locales/ar/common.json'
 import arClinics from './locales/ar/clinics.json'
+import arUsers from './locales/ar/users.json'
 
 i18n
   .use(LanguageDetector)
@@ -20,13 +22,14 @@ i18n
       en: {
         translation: en,
         common: enCommon,
-        clinics: enClinics
-
+        clinics: enClinics,
+        users: enUsers
       },
       ar: {
         translation: ar,
         common: arCommon,
-        clinics: arClinics
+        clinics: arClinics,
+        users: arUsers
       },
     },
     fallbackLng: 'ar',
@@ -34,7 +37,8 @@ i18n
     ns: [
       'translation',
       'common',
-      'clinics'
+      'clinics',
+      'users'
 
       // 'auth',
       // 'navigation',

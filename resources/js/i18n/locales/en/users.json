@@ -1,0 +1,16 @@
+{
+    "title": "Users Management",
+    "subtitle": "Browse and manage registered platform users and their assigned roles.",
+    "total": "Total Users",
+    "with_role": "Assigned Roles",
+    "without_role": "Unassigned",
+    "search_placeholder": "Search by name, email, or phone...",
+    "all_roles": "All Roles",
+    "no_users": "No users found.",
+    "no_role": "No Role",
+    "joined": "Joined",
+    "verified": "Verified",
+    "unverified": "Unverified",
+    "system_role": "System",
+    "clinic_role": "Clinic"
+}

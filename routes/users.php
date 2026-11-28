@@ -7,6 +7,8 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(UserController::class)->group(function () {
         Route::get('/auth/profile', 'profile')->name('auth.profile');
         Route::post('/auth/profile', 'updateProfile')->name('auth.profile.update');
+        Route::get('/users/page', 'users_page')->name('users.page')->middleware("auth");
+
 
         Route::get('/clinic/{slug}/employees', 'employees_page')->name('employees.page');
         Route::post('/clinic/{slug}/employees', 'store_employee')->name('employees.store');

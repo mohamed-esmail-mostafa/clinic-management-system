@@ -5,6 +5,7 @@ import { useAppearance } from './use-appearance';
 export default function useImport() {
     const { t: tc, i18n } = useTranslation("common");
     const { t: tClinic } = useTranslation('clinics')
+    const { t: tUsers } = useTranslation('users')
     const { t: tDefault } = useTranslation('translation')
     const isRtl = i18n.language === 'ar';
 
@@ -54,6 +55,7 @@ export default function useImport() {
         t: tDefault, 
         tc,
         tClinic,
+        tUsers,
         i18n, 
         isRtl, 
         toggleLanguage, 

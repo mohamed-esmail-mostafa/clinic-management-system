@@ -1,6 +1,6 @@
 import React from 'react'
 import useImport from './use-import';
-import { Building2, LayoutDashboard, Settings, Stethoscope,Map } from 'lucide-react';
+import { Building2, LayoutDashboard, Settings, Stethoscope,Map, Users } from 'lucide-react';
 
 export default function useAdminNavLinks() {
     const { t } = useImport()
@@ -14,6 +14,7 @@ export default function useAdminNavLinks() {
         { key: t('admin.sidebar.governorates'), href: '/admin/governorates/page', icon: Map },
         { key: t('admin.sidebar.cities'), href: '/admin/cities/page', icon: Map },
         { key: t('admin.sidebar.settings'), href: '/admin/website-settings', icon: Settings },
+        { key: t('admin.sidebar.users'), href: '/users/page', icon: Users },
     ];
     return {
         NAV_ITEMS

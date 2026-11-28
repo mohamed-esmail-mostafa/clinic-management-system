@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\User;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
@@ -16,6 +17,37 @@ class UserService
         return User::select(['id', 'name', 'email', 'phone', 'avatar'])
             ->orderBy('name', 'asc')
             ->get();
+    }
+
+    public function getPaginatedUsers(?string $search = null, ?int $roleId = null, int $perPage = 12): LengthAwarePaginator
+    {
+        return User::with('role')
+            ->when($search, function ($query, string $search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%")
+                        ->orWhere('phone', 'like', "%{$search}%");
+                });
+            })
+            ->when($roleId, fn ($query, int $roleId) => $query->where('role_id', $roleId))
+            ->orderBy('id', 'desc')
+            ->paginate($perPage)
+            ->withQueryString();
+    }
+
+    /**
+     * @return array{total: int, with_role: int, without_role: int}
+     */
+    public function getUserStats(): array
+    {
+        $total = User::count();
+        $withRole = User::whereNotNull('role_id')->count();
+
+        return [
+            'total' => $total,
+            'with_role' => $withRole,
+            'without_role' => $total - $withRole,
+        ];
     }
 
     public function createUser(array $data): User

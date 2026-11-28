@@ -65,7 +65,8 @@
       "settings": "Settings",
       "countries": "Countries",
       "governorates": "Governorates",
-      "cities": "Cities"
+      "cities": "Cities",
+      "users":"Users"
     }
   },
   "roles": {

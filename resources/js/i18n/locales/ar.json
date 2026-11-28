@@ -64,7 +64,8 @@
       "settings": " الاعدادات ",
       "countries": " الدول ",
       "governorates": " المحافظات ",
-      "cities": " المدن "
+      "cities": " المدن ",
+      "users":" المستخدمين "
     }
   },
   "roles": {

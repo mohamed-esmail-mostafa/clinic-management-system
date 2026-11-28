@@ -32,7 +32,6 @@ class UserController extends Controller
     public function updateProfile(UpdateProfileRequest $request): RedirectResponse
     {
         $this->user_service->updateProfile($request->user(), $request->validated());
-
         return redirect()->back()->with('success', 'Profile updated successfully.');
     }
 
@@ -98,5 +97,25 @@ class UserController extends Controller
         $this->clinic_service->removeUserFromClinic($clinic, $user->id);
 
         return redirect()->back()->with('success', 'Employee removed successfully.');
+    }
+
+
+    public function users_page(Request $request): Response
+    {
+        $search = $request->string('search')->trim()->toString();
+        $roleId = $request->integer('role_id') ?: null;
+
+        return Inertia::render('users/index', [
+            'users' => $this->user_service->getPaginatedUsers(
+                $search !== '' ? $search : null,
+                $roleId
+            ),
+            'stats' => $this->user_service->getUserStats(),
+            'roles' => $this->role_service->getAllRoles(),
+            'filters' => [
+                'search' => $search,
+                'role_id' => $roleId ? (string) $roleId : '',
+            ],
+        ]);
     }
 }
