@@ -37,7 +37,7 @@ export default function UpdateClinicPage({
                 <div className="flex items-center justify-between">
                     <Link
                         href="/clinic/overview"
-                        className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-orange-600 transition-colors"
+                        className="inline-flex items-center gap-2 text-sm text-primary hover:text-primary transition-colors"
                     >
                         {isRtl ? (
                             <ArrowRight size={16} />
@@ -58,7 +58,7 @@ export default function UpdateClinicPage({
                                     className="h-12 w-12 rounded-xl object-cover border border-gray-100 dark:border-gray-800 shrink-0"
                                 />
                             ) : (
-                                <div className="p-3 bg-orange-500/10 text-orange-600 dark:text-orange-400 rounded-xl shrink-0">
+                                <div className="p-3 bg-orange-500/10 text-primary dark:text-orange-400 rounded-xl shrink-0">
                                     <Building2 size={24} />
                                 </div>
                             )}

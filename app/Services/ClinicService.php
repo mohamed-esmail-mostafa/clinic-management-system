@@ -12,7 +12,10 @@ use Illuminate\Support\Str;
 
 class ClinicService
 {
-    public function __construct(protected CloudinaryService $cloudinary_service) {}
+    public function __construct(
+        protected CloudinaryService $cloudinary_service, 
+        protected RoleService $role_service
+    ) {}
 
     public function getAllClinics(): Collection
     {
@@ -23,6 +26,8 @@ class ClinicService
 
     public function createClinic(array $data, ?User $user = null): Clinic
     {
+
+      
         $imageUrl = null;
         $publicId = null;
 
@@ -60,28 +65,18 @@ class ClinicService
 
         // Attach user to clinic_users if user provided and user has no clinic yet
         if ($user) {
+            $dockerRole = $this->role_service->getRole('doctor');
             $existingAssociation = ClinicUser::where('user_id', $user->id)->first();
             if (! $existingAssociation) {
-                // Get owner or first role
-                $ownerRole = Role::where('slug', 'doctor')->first()
-                    ?? Role::first();
-
-                if (! $ownerRole) {
-                    $ownerRole = Role::create([
-                        'name' => 'Owner',
-                        'slug' => 'owner',
-                        'type' => 'clinic',
-                    ]);
-                }
-
+                $dockerRole = $this->role_service->getRole('doctor');
                 ClinicUser::create([
                     'clinic_id' => $clinic->id,
                     'user_id' => $user->id,
-                    'role_id' => $ownerRole->id,
+                    'role_id' => $dockerRole->id,
                 ]);
 
                 User::where('id', $user->id)->update([
-                    'role_id' => $ownerRole->id,
+                    'role_id' => $dockerRole->id,
                 ]);
             }
         }

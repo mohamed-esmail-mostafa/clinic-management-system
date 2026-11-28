@@ -16,6 +16,7 @@ import { Switch } from '@/components/ui/switch';
 import useImport from '@/hooks/use-import';
 import { ClinicFormValues } from '@/types/clinic';
 import { ClinicType } from '@/types/clinic-type';
+import { Textarea } from '@/components/ui/textarea';
 
 interface ClinicBasicInfoCardProps {
     formik: FormikProps<ClinicFormValues>;
@@ -37,7 +38,7 @@ export default function ClinicBasicInfoCard({
             <CardContent className="p-6 space-y-5">
                 <div className="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 pb-3">
                     <h2 className="text-base font-bold text-gray-900 dark:text-gray-100 flex items-center gap-2">
-                        <span className="p-1.5 rounded-lg bg-orange-500/10 text-orange-600 dark:text-orange-400">
+                        <span className="p-1.5 rounded-lg bg-orange-500/10 text-primary dark:text-primary">
                             <Building2 size={16} />
                         </span>
                         <span>{tClinic('basic_info')}</span>
@@ -46,11 +47,10 @@ export default function ClinicBasicInfoCard({
                     {showStatusToggle && (
                         <div className="flex items-center gap-2.5">
                             <span
-                                className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
-                                    formik.values.is_active
+                                className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${formik.values.is_active
                                         ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400'
                                         : 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400'
-                                }`}
+                                    }`}
                             >
                                 {formik.values.is_active
                                     ? tClinic('active')
@@ -101,7 +101,7 @@ export default function ClinicBasicInfoCard({
                             value={formik.values.name}
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
-                            className="rounded-xl border-gray-200 dark:border-gray-800"
+
                         />
                         {formik.touched.name && formik.errors.name && (
                             <InputError message={formik.errors.name} />
@@ -135,6 +135,10 @@ export default function ClinicBasicInfoCard({
                                 ))}
                             </SelectContent>
                         </Select>
+
+                        {formik.touched.clinic_type_id && formik.errors.clinic_type_id && (
+                            <InputError message={formik.errors.clinic_type_id} />
+                        )}
                     </div>
 
                     {/* Phone */}
@@ -153,8 +157,12 @@ export default function ClinicBasicInfoCard({
                             value={formik.values.phone}
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
-                            className="rounded-xl border-gray-200 dark:border-gray-800"
+
                         />
+
+                        {formik.touched.phone && formik.errors.phone && (
+                            <InputError message={formik.errors.phone} />
+                        )}
                     </div>
 
                     {/* Address */}
@@ -173,8 +181,11 @@ export default function ClinicBasicInfoCard({
                             value={formik.values.address}
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
-                            className="rounded-xl border-gray-200 dark:border-gray-800"
+
                         />
+                        {formik.touched.address && formik.errors.address && (
+                            <InputError message={formik.errors.address} />
+                        )}
                     </div>
 
                     {/* Description */}
@@ -186,7 +197,7 @@ export default function ClinicBasicInfoCard({
                             <FileText size={12} className="text-gray-400" />
                             <span>{tClinic('description')}</span>
                         </Label>
-                        <textarea
+                        <Textarea
                             id="description"
                             name="description"
                             rows={3}

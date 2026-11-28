@@ -55,10 +55,10 @@ export function useClinicForm({
         () =>
             Yup.object({
                 name: Yup.string().trim().required(tc('required')),
-                clinic_type_id: Yup.mixed().nullable(),
+                clinic_type_id: Yup.mixed().required(tc('required')),
                 image: Yup.mixed().nullable(),
-                phone: Yup.string().nullable(),
-                address: Yup.string().nullable(),
+                phone: Yup.string().required(tc('required')),
+                address: Yup.string().required(tc('required')),
                 description: Yup.string().nullable(),
                 country_id: Yup.mixed().nullable(),
                 governorate_id: Yup.mixed().nullable(),

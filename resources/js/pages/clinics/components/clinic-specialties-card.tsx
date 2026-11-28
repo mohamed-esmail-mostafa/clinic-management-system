@@ -21,7 +21,7 @@ export default function ClinicSpecialtiesCard({
             <CardContent className="p-6 space-y-4">
                 <div className="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 pb-3">
                     <h2 className="text-base font-bold text-gray-900 dark:text-gray-100 flex items-center gap-2">
-                        <span className="p-1.5 rounded-lg bg-orange-500/10 text-orange-600 dark:text-orange-400">
+                        <span className="p-1.5 bg-primary/10 text-primary dark:text-primary">
                             <Stethoscope size={16} />
                         </span>
                         <span>{tClinic('specialties')}</span>
@@ -45,7 +45,7 @@ export default function ClinicSpecialtiesCard({
                                     onClick={() => onToggle(s.id)}
                                     className={`p-3 rounded-xl border flex items-center justify-between gap-2 text-xs font-medium transition-all cursor-pointer ${
                                         isSelected
-                                            ? 'border-primary bg-orange-50/70 dark:bg-orange-950/30 text-primary dark:text-orange-300 font-semibold shadow-2xs'
+                                            ? 'border-primary bg-primary/10 dark:bg-orange-950/30 text-primary dark:text-orange-300 font-semibold shadow-2xs'
                                             : 'border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 hover:border-gray-300 dark:hover:border-gray-700'
                                     }`}
                                 >

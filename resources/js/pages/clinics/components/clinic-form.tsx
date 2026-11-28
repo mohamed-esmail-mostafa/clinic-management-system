@@ -81,7 +81,7 @@ export default function ClinicForm({
                     <Button
                         type="button"
                         variant="outline"
-                        className="rounded-xl border-gray-200 dark:border-gray-800"
+                        
                     >
                         {tc('cancel')}
                     </Button>
@@ -90,7 +90,7 @@ export default function ClinicForm({
                 <Button
                     type="submit"
                     disabled={formik.isSubmitting}
-                    className="rounded-xl min-w-[130px] gap-2"
+                    
                 >
                     {formik.isSubmitting ? (
                         <>

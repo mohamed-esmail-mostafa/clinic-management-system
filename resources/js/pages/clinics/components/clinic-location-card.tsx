@@ -40,7 +40,7 @@ export default function ClinicLocationCard({
         <Card className="border-gray-100 dark:border-gray-800 shadow-xs">
             <CardContent className="p-6 space-y-5">
                 <h2 className="text-base font-bold text-gray-900 dark:text-gray-100 flex items-center gap-2 border-b border-gray-100 dark:border-gray-800 pb-3">
-                    <span className="p-1.5 rounded-lg bg-orange-500/10 text-orange-600 dark:text-orange-400">
+                    <span className="p-1.5 rounded-lg bg-primary/10 text-primary dark:text-primary">
                         <MapPin size={16} />
                     </span>
                     <span>{tClinic('location_details')}</span>
@@ -56,7 +56,7 @@ export default function ClinicLocationCard({
                             value={String(formik.values.country_id || '')}
                             onValueChange={onCountryChange}
                         >
-                            <SelectTrigger className="w-full rounded-xl border-gray-200 dark:border-gray-800">
+                            <SelectTrigger className="w-full ">
                                 <SelectValue
                                     placeholder={tClinic('select_country')}
                                 />
@@ -80,7 +80,7 @@ export default function ClinicLocationCard({
                             value={String(formik.values.governorate_id || '')}
                             onValueChange={onGovernorateChange}
                         >
-                            <SelectTrigger className="w-full rounded-xl border-gray-200 dark:border-gray-800">
+                            <SelectTrigger className="w-full ">
                                 <SelectValue
                                     placeholder={tClinic('select_governorate')}
                                 />
@@ -104,7 +104,7 @@ export default function ClinicLocationCard({
                             value={String(formik.values.city_id || '')}
                             onValueChange={onCityChange}
                         >
-                            <SelectTrigger className="w-full rounded-xl border-gray-200 dark:border-gray-800">
+                            <SelectTrigger className="w-full ">
                                 <SelectValue
                                     placeholder={tClinic('select_city')}
                                 />
