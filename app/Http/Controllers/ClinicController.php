@@ -38,10 +38,16 @@ class ClinicController extends Controller
         protected ClinicTypeService $clinicTypeService
     ) {}
 
-    public function index(): Response
+    public function index(Request $request): Response
     {
+        $search = $request->string('search')->trim()->toString();
+
         return Inertia::render('clinics/index', [
-            'clinics' => $this->clinicService->getAllClinics(),
+            'clinics' => $this->clinicService->getAllClinics($search !== '' ? $search : null),
+            'stats' => $this->clinicService->getClinicStats(),
+            'filters' => [
+                'search' => $search,
+            ],
             'countries' => $this->countryService->getAllCountries(),
             'governorates' => $this->governorateService->getAllGovernorates(),
             'cities' => $this->cityService->getAllCities(),

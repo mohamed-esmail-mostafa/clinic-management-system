@@ -19,7 +19,7 @@ class RedirectController extends Controller
             case 'user':
                 return redirect()->route('user.dashboard');
             default:
-                return Inertia::render('dashboard');
+                return redirect()->route('clinic.create.page');
         }
     }
 }

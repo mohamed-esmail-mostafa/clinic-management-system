@@ -14,6 +14,7 @@ interface UseClinicFormOptions {
     clinic?: Clinic;
     governorates: Governorate[];
     cities: City[];
+    onSuccess?: () => void;
 }
 
 export function useClinicForm({
@@ -21,6 +22,7 @@ export function useClinicForm({
     clinic,
     governorates,
     cities,
+    onSuccess,
 }: UseClinicFormOptions) {
     const { tc, tClinic } = useImport();
 
@@ -117,8 +119,10 @@ export function useClinicForm({
                     { ...payload, _method: 'put' },
                     {
                         forceFormData: true,
+                        preserveScroll: true,
                         onSuccess: () => {
                             toast.success(tClinic('updated_success'));
+                            onSuccess?.();
                         },
                         onError: (errors) => {
                             toast.error(

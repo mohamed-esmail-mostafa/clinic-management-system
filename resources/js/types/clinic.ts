@@ -5,6 +5,7 @@ import { Specialty } from './specialty';
 import { ClinicType } from './clinic-type';
 import { User } from './auth';
 import { Role } from './role';
+import { PaginationLink } from './patient';
 
 export interface ClinicUser {
     id: number;
@@ -68,4 +69,26 @@ export interface AddClinicUserFormValues {
     password: string;
     phone: string;
     [key: string]: any;
+}
+
+export interface PaginatedClinics {
+    data: Clinic[];
+    current_page: number;
+    first_page_url: string;
+    from: number | null;
+    last_page: number;
+    last_page_url: string;
+    links: PaginationLink[];
+    next_page_url: string | null;
+    path: string;
+    per_page: number;
+    prev_page_url: string | null;
+    to: number | null;
+    total: number;
+}
+
+export interface ClinicStats {
+    total: number;
+    active: number;
+    inactive: number;
 }

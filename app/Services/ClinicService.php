@@ -6,6 +6,7 @@ use App\Models\Clinic;
 use App\Models\ClinicUser;
 use App\Models\Role;
 use App\Models\User;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
@@ -17,11 +18,35 @@ class ClinicService
         protected RoleService $role_service
     ) {}
 
-    public function getAllClinics(): Collection
+    public function getAllClinics(?string $search = null, int $perPage = 12): LengthAwarePaginator
     {
         return Clinic::with(['country', 'governorate', 'city', 'clinicType', 'specialties', 'clinicUsers.user', 'clinicUsers.role'])
+            ->when($search, function ($query, string $search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                        ->orWhere('slug', 'like', "%{$search}%")
+                        ->orWhere('phone', 'like', "%{$search}%")
+                        ->orWhere('address', 'like', "%{$search}%");
+                });
+            })
             ->orderBy('id', 'desc')
-            ->get();
+            ->paginate($perPage)
+            ->withQueryString();
+    }
+
+    /**
+     * @return array{total: int, active: int, inactive: int}
+     */
+    public function getClinicStats(): array
+    {
+        $total = Clinic::count();
+        $active = Clinic::where('is_active', true)->count();
+
+        return [
+            'total' => $total,
+            'active' => $active,
+            'inactive' => $total - $active,
+        ];
     }
 
     public function createClinic(array $data, ?User $user = null): Clinic
