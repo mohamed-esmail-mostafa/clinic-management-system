@@ -49,11 +49,11 @@ class AppServiceProvider extends ServiceProvider
         Password::defaults(
             fn(): ?Password => app()->isProduction()
                 ? Password::min(6)
-                ->mixedCase()
-                ->letters()
+                // ->mixedCase()
+                // ->letters()
                 ->numbers()
-                ->symbols()
-                ->uncompromised()
+                // ->symbols()
+                // ->uncompromised()
                 : null,
         );
     }
