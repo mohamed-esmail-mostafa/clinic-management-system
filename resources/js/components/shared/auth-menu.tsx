@@ -11,13 +11,13 @@ import useAuth from '@/hooks/use-auth';
 
 export default function AuthMenu() {
     const { auth } = useAuth()
-    const { t } = useImport();
+    const { t,tc } = useImport();
     const cleanup = useMobileNavigation();
     const handleLogout = () => {
         cleanup();
         router.flushAll();
     };
-const role = auth?.user?.role?.slug
+
     return (
         <div>
             {auth?.user ? (<DropdownMenu>
@@ -25,7 +25,7 @@ const role = auth?.user?.role?.slug
 
                     <Button variant="ghost" className="relative h-10 w-10 rounded-full">
                         <Avatar className="h-10 w-10 border border-border">
-                            <AvatarImage src={auth?.user?.avatar} alt={auth.user.name} />
+                            <AvatarImage src={auth?.user?.avatar || ""} alt={auth.user.name} />
                             <AvatarFallback className="bg-primary/10 text-primary">
                                 {auth.user.name?.charAt(0).toUpperCase()}
                             </AvatarFallback>
@@ -54,7 +54,7 @@ const role = auth?.user?.role?.slug
 
                             <Link href={"/admin/website-settings"} className='flex items-center'>
                                 <DatabaseIcon className="mr-2 h-4 w-4" />
-                                <span>{t('common.admin-dashboard')}</span>
+                                <span>{tc('admin-dashboard')}</span>
                             </Link>
                         </DropdownMenuItem>
                     ) : null}

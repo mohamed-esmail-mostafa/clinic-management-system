@@ -43,6 +43,7 @@ import {
     XCircle,
     Activity,
 } from 'lucide-react';
+import PageHeader from '@/components/shared/page-header';
 
 interface Props {
     specialties: Specialty[];
@@ -188,21 +189,9 @@ export default function SpecialtiesPage({ specialties = [] }: Props) {
         <AdminLayout title={t('specialties.title', 'Medical Specialties')}>
             <div className="space-y-6">
                 {/* Header Title & Add Button */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-xs">
-                    <div>
-                        <div className="flex items-center gap-2">
-                            <div className="p-2.5 bg-primary/10 text-primary rounded-xl">
-                                <Stethoscope size={22} />
-                            </div>
-                            <h1 className="text-xl font-bold text-gray-900 dark:text-gray-100">
-                                {t('specialties.title', 'Medical Specialties')}
-                            </h1>
-                        </div>
-                        <p className="mt-1 text-xs sm:text-sm text-gray-500 dark:text-gray-400">
-                            {t('specialties.subtitle', 'Manage medical specialties, descriptions, and active status.')}
-                        </p>
-                    </div>
+              
 
+                <PageHeader icon={<Stethoscope size={22} />} title={t('specialties.title')} subtitle= {t('specialties.subtitle')}>
                     <Button
                         onClick={handleOpenAdd}
                         className="bg-primary hover:bg-primary/90 text-primary-foreground gap-2 shadow-sm font-medium rounded-xl h-10 px-4 transition-transform active:scale-95 cursor-pointer"
@@ -210,10 +199,10 @@ export default function SpecialtiesPage({ specialties = [] }: Props) {
                         <Plus size={18} />
                         <span>{t('specialties.add_new', 'Add Specialty')}</span>
                     </Button>
-                </div>
+                </PageHeader>
 
                 {/* Stats Overview */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                     <Card className="border-gray-100 dark:border-gray-800 shadow-xs">
                         <CardContent className="p-5 flex items-center justify-between">
                             <div>

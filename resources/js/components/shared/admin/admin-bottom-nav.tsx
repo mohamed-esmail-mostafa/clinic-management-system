@@ -12,7 +12,7 @@ import {
 import useAdminNavLinks from '@/hooks/use-admin-navlinks';
 
 export default function AdminBottomNav() {
-    const {t}=useImport();
+    const {t,tClinic}=useImport();
     const {NAV_ITEMS}=useAdminNavLinks()
 
     const sheetItems = NAV_ITEMS.filter(
@@ -51,7 +51,7 @@ export default function AdminBottomNav() {
                             <Home className="size-5" />
 
                             <span className="mt-1 text-[10px]">
-                                {t('clinics.sidebar.overview')}
+                                {tClinic('sidebar.overview')}
                             </span>
                         </Link>
 
@@ -73,7 +73,7 @@ export default function AdminBottomNav() {
                             <User className="size-5" />
 
                             <span className="mt-1 text-[10px]">
-                                {t('clinics.sidebar.profile')}
+                                {tClinic('sidebar.profile')}
                             </span>
                         </Link>
                     </div>
@@ -134,7 +134,7 @@ export default function AdminBottomNav() {
                     >
                         <SheetHeader className="mb-6">
                             <SheetTitle className="text-center">
-                                {t('clinics.sidebar.options')}
+                                {tClinic('sidebar.options')}
                             </SheetTitle>
                         </SheetHeader>
 
