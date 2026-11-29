@@ -79,8 +79,18 @@ class PatientService
     public function createPatient(Clinic $clinic, array $data): Patient
     {
         return DB::transaction(function () use ($clinic, $data) {
+
+
+            // Lock clinic to prevent duplicate file numbers
+            $clinic = Clinic::query()
+                ->whereKey($clinic->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+
+
             $patient = new Patient;
-            $patient->patient_number = ! empty($data['patient_number']) ? $data['patient_number'] : $this->generatePatientNumber($clinic);
+            // $patient->patient_number = ! empty($data['patient_number']) ? $data['patient_number'] : $this->generatePatientNumber($clinic);
             $patient->first_name = $data['first_name'];
             $patient->last_name = $data['last_name'];
             $patient->gender = $data['gender'] ?? null;
@@ -98,7 +108,20 @@ class PatientService
 
             $patient->save();
             // attach the patient to the clinic
-            $clinic->patients()->attach($patient->id);
+            // $clinic->patients()->attach($patient->id);
+            $clinic->patients()->attach($patient->id, [
+                'file_number' => $data['file_number']
+                    ?? $this->generateClinicFileNumber($clinic),
+
+                'status' => $data['status'] ?? 'active',
+
+                'registered_at' => now(),
+
+                'notes' => $data['clinic_notes'] ?? null,
+            ]);
+
+
+
             if (! empty($data['custom_fields']) && is_array($data['custom_fields'])) {
                 $this->saveCustomFieldValues($patient, $data['custom_fields']);
             }
@@ -187,5 +210,18 @@ class PatientService
                 );
             }
         }
+    }
+
+
+    public function generateClinicFileNumber(Clinic $clinic): string
+    {
+        $count = $clinic->patients()->count() + 1;
+
+        return 'FILE-' . str_pad(
+            (string) $count,
+            5,
+            '0',
+            STR_PAD_LEFT
+        );
     }
 }

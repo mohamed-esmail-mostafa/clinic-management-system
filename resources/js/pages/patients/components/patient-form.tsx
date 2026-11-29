@@ -20,6 +20,7 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import { Sliders, User, Save, ArrowLeft, ArrowRight, Loader2 } from 'lucide-react';
+import { Textarea } from '@/components/ui/textarea';
 
 interface PatientFormProps {
     clinic?: any;
@@ -28,7 +29,7 @@ interface PatientFormProps {
 }
 
 export default function PatientForm({ clinic, patient, custom_fields = [] }: PatientFormProps) {
-    const { t, isRtl } = useImport();
+    const { t, isRtl,tc } = useImport();
     const [activeTab, setActiveTab] = useState<'basic' | 'emergency' | 'custom'>('basic');
 
     const clinicSlug = clinic?.slug || '';
@@ -72,8 +73,8 @@ export default function PatientForm({ clinic, patient, custom_fields = [] }: Pat
         });
 
         return Yup.object({
-            first_name: Yup.string().trim().required(t('common.required', 'This field is required')),
-            last_name: Yup.string().trim().required(t('common.required', 'This field is required')),
+            first_name: Yup.string().trim().required(tc('required')),
+            last_name: Yup.string().trim().required(tc('required')),
             phone: Yup.string().nullable(),
             date_of_birth: Yup.string().nullable(),
             gender: Yup.string().nullable(),
@@ -84,7 +85,7 @@ export default function PatientForm({ clinic, patient, custom_fields = [] }: Pat
 
     const initialValues: PatientFormValues = useMemo(() => {
         return {
-            patient_number: patient?.patient_number || '',
+            // patient_number: patient?.patient_number || '',
             first_name: patient?.first_name || '',
             last_name: patient?.last_name || '',
             gender: patient?.gender || '',
@@ -570,7 +571,7 @@ export default function PatientForm({ clinic, patient, custom_fields = [] }: Pat
 
                             <div>
                                 <Label htmlFor="notes">{t('patients.notes', 'Medical & General Notes')}</Label>
-                                <textarea
+                                <Textarea
                                     id="notes"
                                     name="notes"
                                     rows={4}
@@ -596,7 +597,7 @@ export default function PatientForm({ clinic, patient, custom_fields = [] }: Pat
                         <Link href={`/clinic/${clinicSlug}/patients`}>
                             <Button variant="outline" type="button" className="gap-2">
                                 {isRtl ? <ArrowRight className="h-4 w-4" /> : <ArrowLeft className="h-4 w-4" />}
-                                {t('common.cancel')}
+                                {tc('cancel')}
                             </Button>
                         </Link>
 
@@ -607,7 +608,7 @@ export default function PatientForm({ clinic, patient, custom_fields = [] }: Pat
                                     variant="outline"
                                     onClick={() => setActiveTab(activeTab === 'custom' ? 'emergency' : 'basic')}
                                 >
-                                    {t('common.previous')}
+                                    {tc('previous')}
                                 </Button>
                             )}
 
@@ -617,7 +618,7 @@ export default function PatientForm({ clinic, patient, custom_fields = [] }: Pat
                                     variant="secondary"
                                     onClick={() => setActiveTab(activeTab === 'basic' ? 'emergency' : 'custom')}
                                 >
-                                    {t('common.next')}
+                                    {tc('next')}
                                 </Button>
                             )}
 
@@ -631,7 +632,7 @@ export default function PatientForm({ clinic, patient, custom_fields = [] }: Pat
                                 ) : (
                                     <Save className="h-4 w-4" />
                                 )}
-                                {patient ? t('common.save_changes') : t('common.create')}
+                                {patient ? tc('save_changes') : tc('create')}
                             </Button>
                         </div>
                     </div>

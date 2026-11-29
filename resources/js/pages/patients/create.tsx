@@ -13,11 +13,8 @@ interface CreateProps {
 }
 
 export default function Create({ clinic: serverClinic, custom_fields = [] }: CreateProps) {
-    const { t, isRtl } = useImport();
-    // const { clinics } = useAuthClinics() as { clinics?: any[] };
-
-    // const clinicSlug = serverClinic?.slug || (Array.isArray(clinics) && clinics.length > 0 ? clinics[0].slug : '');
-
+    const { t, tc} = useImport();
+   
     return (
         <ClinicLayout title={t('patients.add_new', 'Add New Patient')}>
             <div className="space-y-6">

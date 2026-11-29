@@ -29,6 +29,7 @@ export interface Patient {
     created_at?: string;
     updated_at?: string;
     field_values?: PatientFieldValue[];
+    pivot:any
 }
 
 export interface PaginationLink {

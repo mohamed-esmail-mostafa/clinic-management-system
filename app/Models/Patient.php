@@ -50,6 +50,16 @@ class Patient extends Model
 
 
 
+    // public function clinics()
+    // {
+    //     return $this->belongsToMany(
+    //         Clinic::class,
+    //         'clinic_patients',
+    //         'patient_id',
+    //         'clinic_id'
+    //     )->withTimestamps();
+    // }
+
     public function clinics()
     {
         return $this->belongsToMany(
@@ -57,7 +67,15 @@ class Patient extends Model
             'clinic_patients',
             'patient_id',
             'clinic_id'
-        )->withTimestamps();
+        )
+            ->withPivot([
+                'id',
+                'file_number',
+                'status',
+                'registered_at',
+                'notes',
+            ])
+            ->withTimestamps();
     }
 
     public function user(): BelongsTo

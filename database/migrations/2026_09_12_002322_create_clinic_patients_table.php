@@ -13,17 +13,18 @@ return new class extends Migration
     {
         Schema::create('clinic_patients', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('clinic_id')
-                ->constrained()
-                ->cascadeOnDelete();
+            $table->foreignId('clinic_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('patient_id')->constrained()->cascadeOnDelete();
+            $table->string('file_number');
+            $table->string('status')->default("active");
+            $table->timestamp("registered_at")->useCurrent();
+            $table->text("notes")->nullable();
 
-            $table->foreignId('patient_id')
-                ->constrained()
-                ->cascadeOnDelete();
 
             $table->timestamps();
 
             $table->unique(['clinic_id', 'patient_id']);
+            $table->unique(["clinic_id", "file_number"]);
         });
     }
 

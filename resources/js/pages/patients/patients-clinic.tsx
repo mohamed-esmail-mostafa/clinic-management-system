@@ -36,7 +36,7 @@ export default function PatientsClinic({ patients,custom_fields = [],filters}: P
     const [searchTerm, setSearchTerm] = useState(filters?.search || '');
     const [genderFilter, setGenderFilter] = useState(filters?.gender || 'all');
     const [statusFilter, setStatusFilter] = useState(filters?.status || 'all');
-
+console.log(patients)
 
     // Debounced Backend Search & Filter query dispatch
     const isInitialMount = useRef(true);

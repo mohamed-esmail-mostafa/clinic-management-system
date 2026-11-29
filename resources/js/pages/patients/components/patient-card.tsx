@@ -113,7 +113,7 @@ export default function PatientCard({ patient, custom_fields }: { patient: Patie
                                     {fullName}
                                 </button>
                                 <span className="text-xs text-primary font-mono font-medium block">
-                                    {patient.patient_number}
+                                    {patient?.pivot?.file_number}
                                 </span>
                             </div>
                         </div>
