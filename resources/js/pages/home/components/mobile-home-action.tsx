@@ -6,7 +6,7 @@ import { Store, DatabaseIcon } from 'lucide-react';
 
 export default function MobileHomeAction() {
     const { auth } = useAuth();
-    const { t } = useImport();
+    const { tc,t } = useImport();
 
     const user = auth?.user;
     const role = user?.role?.slug;
@@ -28,7 +28,7 @@ export default function MobileHomeAction() {
                         onClick={() => router.visit(dashboardUrl)}
                     >
                         <DatabaseIcon className="mr-2 h-4 w-4" />
-                       {t('common.continue-to-dashboard')}
+                       {tc('continue-to-dashboard')}
                     </Button>
                 ) : (
                     <Button
@@ -37,7 +37,7 @@ export default function MobileHomeAction() {
                         onClick={() => router.visit('/')}
                     >
                         <Store className="mr-2 h-4 w-4" />
-                        {t('common.welcome')}، {user.name}
+                        {tc('welcome')}، {user.name}
                     </Button>
                 )
             ) : (

@@ -3,9 +3,9 @@
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::get('/', function () {
-    return Inertia::render('home/index');
-})->name('home');
+// Route::get('/', function () {
+//     return Inertia::render('home/index');
+// })->name('home');
 
 // Route::middleware(['auth', 'verified'])->group(function () {
 //     Route::inertia('dashboard', 'dashboard')->name('dashboard');
@@ -29,6 +29,6 @@ require __DIR__.'/users.php';
 require __DIR__.'/clinic-phones.php';
 require __DIR__.'/clinic-working.php';
 
-Route::get('/admin/dashboard', function () {
-    return Inertia::render('admin/index');
-});
+// Route::get('/admin/dashboard', function () {
+//     return Inertia::render('admin-overview/index');
+// });

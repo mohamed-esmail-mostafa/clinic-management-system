@@ -51,8 +51,6 @@ class ClinicService
 
     public function createClinic(array $data, ?User $user = null): Clinic
     {
-
-      
         $imageUrl = null;
         $publicId = null;
 
@@ -227,9 +225,6 @@ class ClinicService
                 'role_id' => $roleId,
             ]);
     }
-
-
-
 
 
     private function generateSlug(string $name): string

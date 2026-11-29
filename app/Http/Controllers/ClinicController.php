@@ -41,7 +41,6 @@ class ClinicController extends Controller
     public function index(Request $request): Response
     {
         $search = $request->string('search')->trim()->toString();
-
         return Inertia::render('clinics/index', [
             'clinics' => $this->clinicService->getAllClinics($search !== '' ? $search : null),
             'stats' => $this->clinicService->getClinicStats(),
@@ -73,7 +72,6 @@ class ClinicController extends Controller
     {
         $this->clinicService->createClinic($request->validated(), $request->user());
         return redirect()->route('clinics.overview');
-        // return redirect()->route('admin.clinics.index')->with('success', 'Clinic created successfully');
     }
 
 
@@ -98,22 +96,19 @@ class ClinicController extends Controller
                 ->route('update.clinic.page', $clinic->slug)
                 ->with('success', 'Clinic updated successfully');
         }
-
-        return redirect()->back()->with('success', 'Clinic updated successfully');
+        return redirect()->back();
     }
 
     public function destroy(Clinic $clinic): RedirectResponse
     {
         $this->clinicService->deleteClinic($clinic);
-
-        return redirect()->back()->with('success', 'Clinic deleted successfully');
+        return redirect()->back();
     }
 
     public function toggleStatus(Clinic $clinic): RedirectResponse
     {
         $this->clinicService->toggleClinicStatus($clinic);
-
-        return redirect()->back()->with('success', 'Clinic status updated successfully');
+        return redirect()->back();
     }
 
     public function addUser(AddClinicUserRequest $request, Clinic $clinic): RedirectResponse
@@ -143,8 +138,7 @@ class ClinicController extends Controller
     public function removeUser(Clinic $clinic, User $user): RedirectResponse
     {
         $this->clinicService->removeUserFromClinic($clinic, $user->id);
-
-        return redirect()->back()->with('success', 'User removed from clinic successfully');
+        return redirect()->back();
     }
 
     public function clinic_dashboard(Request $request): Response
