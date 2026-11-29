@@ -141,7 +141,7 @@ class ClinicController extends Controller
         return redirect()->back();
     }
 
-    public function clinic_dashboard(Request $request): Response
+    public function clinic_overview(Request $request): Response
     {
         $user = $request->user();
 
@@ -186,10 +186,10 @@ class ClinicController extends Controller
         $startOfMonth = Carbon::now()->startOfMonth();
 
         // Key stats
-        $totalPatients = Patient::where('clinic_id', $clinicId)->count();
-        $newPatientsThisMonth = Patient::where('clinic_id', $clinicId)
-            ->where('created_at', '>=', $startOfMonth)
-            ->count();
+        // $totalPatients = Patient::where('clinic_id', $clinicId)->count();
+        // $newPatientsThisMonth = Patient::where('clinic_id', $clinicId)
+        //     ->where('created_at', '>=', $startOfMonth)
+        //     ->count();
 
         $todaysBookings = Booking::where('clinic_id', $clinicId)
             ->whereDate('appointment_date', $today)
@@ -260,8 +260,8 @@ class ClinicController extends Controller
         return Inertia::render('clinics/overview', [
             'clinic' => $clinic,
             'stats' => [
-                'total_patients' => $totalPatients,
-                'new_patients_this_month' => $newPatientsThisMonth,
+                'total_patients' => 0,
+                'new_patients_this_month' => 0,
                 'todays_bookings' => $todaysBookings,
                 'todays_confirmed_bookings' => $todaysConfirmedBookings,
                 'total_bookings' => $totalBookings,

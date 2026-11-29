@@ -60,7 +60,7 @@ export default function ClinicForm({
                 showStatusToggle={mode === 'update'}
             />
 
-            <ClinicLocationCard
+            {/* <ClinicLocationCard
                 formik={formik}
                 countries={countries}
                 governorates={filteredGovernorates}
@@ -68,7 +68,7 @@ export default function ClinicForm({
                 onCountryChange={handleCountryChange}
                 onGovernorateChange={handleGovernorateChange}
                 onCityChange={handleCityChange}
-            />
+            /> */}
 
             <ClinicSpecialtiesCard
                 specialties={specialties}

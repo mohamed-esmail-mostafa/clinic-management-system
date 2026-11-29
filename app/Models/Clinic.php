@@ -78,16 +78,17 @@ class Clinic extends Model
             ->withTimestamps();
     }
 
-    // public function patients(): HasMany
-    // {
-    //     return $this->hasMany(Patient::class);
-    // }
+
 
     public function patients()
-{
-    return $this->belongsToMany(Patient::class)
-        ->withTimestamps();
-}
+    {
+        return $this->belongsToMany(
+            Patient::class,
+            'clinic_patients',
+            'clinic_id',
+            'patient_id'
+        )->withTimestamps();
+    }
 
     public function medications(): HasMany
     {

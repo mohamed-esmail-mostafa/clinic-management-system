@@ -48,7 +48,7 @@ interface Props {
 }
 
 export default function ClinicTypesPage({ clinicTypes = [] }: Props) {
-    const { t, isRtl } = useImport();
+    const { t, isRtl ,tc } = useImport();
     const [searchTerm, setSearchTerm] = useState('');
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
     const [editingClinicType, setEditingClinicType] = useState<ClinicType | null>(null);
@@ -59,10 +59,10 @@ export default function ClinicTypesPage({ clinicTypes = [] }: Props) {
     const validationSchema = Yup.object({
         title_ar: Yup.string()
             .trim()
-            .required(t('common.required', 'This field is required')),
+            .required(tc('required')),
         title_en: Yup.string()
             .trim()
-            .required(t('common.required', 'This field is required')),
+            .required(tc('required')),
         is_active: Yup.boolean().default(true),
     });
 
@@ -441,7 +441,7 @@ export default function ClinicTypesPage({ clinicTypes = [] }: Props) {
                                     onClick={handleCloseModal}
                                     className="rounded-xl border-gray-200 dark:border-gray-800"
                                 >
-                                    {t('common.cancel', 'Cancel')}
+                                    {tc('cancel')}
                                 </Button>
                                 <Button
                                     type="submit"
@@ -449,8 +449,8 @@ export default function ClinicTypesPage({ clinicTypes = [] }: Props) {
                                     className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-medium"
                                 >
                                     {formik.isSubmitting
-                                        ? t('common.processing', 'Saving...')
-                                        : t('common.save', 'Save')}
+                                        ? tc('processing')
+                                        : tc('save')}
                                 </Button>
                             </DialogFooter>
                         </form>

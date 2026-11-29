@@ -23,7 +23,6 @@ class PatientController extends Controller
     public function clinics_patients(Request $request, string $slug): Response
     {
         $clinic = $this->clinic_service->getClinic($slug);
-        // $patients = $this->patient_service->getClinicPatients($clinic);
         $patients = $this->patient_service->getClinicPatients(
             clinic: $clinic,
             search: $request->input('search'),

@@ -69,7 +69,7 @@ export default function ClinicBasicInfoCard({
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     {/* Clinic Image */}
-                    <div className="space-y-1.5 md:col-span-2">
+                    {/* <div className="space-y-1.5 md:col-span-2">
                         <ImagePicker
                             id="image"
                             label={tClinic('image')}
@@ -83,7 +83,7 @@ export default function ClinicBasicInfoCard({
                                     : undefined
                             }
                         />
-                    </div>
+                    </div> */}
 
                     {/* Clinic Name */}
                     <div className="space-y-1.5">
@@ -189,7 +189,7 @@ export default function ClinicBasicInfoCard({
                     </div>
 
                     {/* Description */}
-                    <div className="space-y-1.5 md:col-span-2">
+                    {/* <div className="space-y-1.5 md:col-span-2">
                         <Label
                             htmlFor="description"
                             className="text-xs font-semibold text-gray-700 dark:text-gray-300 flex items-center gap-1.5"
@@ -207,7 +207,7 @@ export default function ClinicBasicInfoCard({
                             onBlur={formik.handleBlur}
                             className="w-full rounded-xl border border-gray-200 dark:border-gray-800 bg-transparent px-3 py-2 text-sm shadow-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
                         />
-                    </div>
+                    </div> */}
                 </div>
             </CardContent>
         </Card>
