@@ -19,7 +19,7 @@ import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 
 export default function PatientCard({ patient, custom_fields }: { patient: Patient, custom_fields: any }) {
-    const { t } = useImport()
+    const { t ,tc} = useImport()
     const { authClinic } = useAuthClinics()
     const [viewingPatient, setViewingPatient] = useState<Patient | null>(null);
     const [deletingPatient, setDeletingPatient] = useState<Patient | null>(null);
@@ -291,7 +291,7 @@ export default function PatientCard({ patient, custom_fields }: { patient: Patie
             <Dialog open={!!viewingPatient} onOpenChange={(open) => !open && setViewingPatient(null)}>
                 <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
                     <DialogHeader>
-                        <DialogTitle className="text-xl font-bold flex items-center gap-3">
+                        <DialogTitle className="text-xl font-bold flex items-center gap-3 mt-6">
                             <Avatar className="h-10 w-10 bg-primary/10 text-primary border border-primary/20 font-semibold">
                                 <AvatarFallback>{viewingPatient ? getInitials(viewingPatient.first_name, viewingPatient.last_name) : 'P'}</AvatarFallback>
                             </Avatar>
@@ -432,7 +432,7 @@ export default function PatientCard({ patient, custom_fields }: { patient: Patie
                             </Button>
                         </Link>
                         <Button variant="destructive" className='flex-1' onClick={() => setViewingPatient(null)}>
-                            {t('common.close', 'Close')}
+                            {tc('close')}
                         </Button>
                        </div>
                     </DialogFooter>

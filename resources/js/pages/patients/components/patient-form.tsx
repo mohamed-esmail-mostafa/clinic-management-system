@@ -410,7 +410,7 @@ export default function PatientForm({ clinic, patient, custom_fields = [] }: Pat
                                     )}
                                 </div>
 
-                                <div>
+                                {/* <div>
                                     <Label htmlFor="patient_number">{t('patients.patient_number', 'Patient ID / Code')}</Label>
                                     <Input
                                         id="patient_number"
@@ -420,7 +420,7 @@ export default function PatientForm({ clinic, patient, custom_fields = [] }: Pat
                                         onChange={formik.handleChange}
                                         className="mt-1"
                                     />
-                                </div>
+                                </div> */}
 
                                 <div>
                                     <Label htmlFor="gender">{t('patients.gender', 'Gender')}</Label>
@@ -537,7 +537,7 @@ export default function PatientForm({ clinic, patient, custom_fields = [] }: Pat
                                         value={formik.values.blood_type || ''}
                                         onValueChange={(val) => formik.setFieldValue('blood_type', val)}
                                     >
-                                        <SelectTrigger id="blood_type" className="mt-1 w-full">
+                                        <SelectTrigger id="blood_type" className="mt-1 w-full ">
                                             <SelectValue placeholder={t('patients.select-blood-type')} />
                                         </SelectTrigger>
                                         <SelectContent>
@@ -556,7 +556,7 @@ export default function PatientForm({ clinic, patient, custom_fields = [] }: Pat
                                         value={formik.values.marital_status || ''}
                                         onValueChange={(val) => formik.setFieldValue('marital_status', val)}
                                     >
-                                        <SelectTrigger id="marital_status" className="mt-1">
+                                        <SelectTrigger id="marital_status" className="mt-1 w-full">
                                             <SelectValue placeholder={t('patients.marital_status')} />
                                         </SelectTrigger>
                                         <SelectContent>

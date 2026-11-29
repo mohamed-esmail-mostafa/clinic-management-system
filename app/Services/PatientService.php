@@ -52,7 +52,7 @@ class PatientService
                 $query->where(function ($q) use ($search) {
                     $q->where('patients.first_name', 'like', "%{$search}%")
                         ->orWhere('patients.last_name', 'like', "%{$search}%")
-                        ->orWhere('patients.patient_number', 'like', "%{$search}%")
+                        // ->orWhere('patients.patient_number', 'like', "%{$search}%")
                         ->orWhere('patients.phone', 'like', "%{$search}%");
                 });
             })
