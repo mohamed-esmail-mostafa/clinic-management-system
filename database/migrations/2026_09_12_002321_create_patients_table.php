@@ -14,18 +14,17 @@ return new class extends Migration
     {
         Schema::create('patients', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('clinic_id')->nullable()->constrained()->nullOnDelete();
             $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
 
             // Basic Information
             $table->string('patient_number')->unique();
             $table->string('first_name')->nullable();
             $table->string('last_name')->nullable();
-            $table->string('gender')->nullable(); // male, female, other
+            $table->string('gender')->nullable();
             $table->date('date_of_birth')->nullable();
 
             // Contact Information
-            $table->string('phone')->nullable();
+            $table->string('phone')->nullable()->unique();
             $table->string('secondary_phone')->nullable();
             $table->text('address')->nullable();
 
@@ -43,6 +42,7 @@ return new class extends Migration
             // Status
             $table->boolean('is_active')->default(true);
             $table->timestamps();
+            $table->index(["phone"]);
         });
     }
 

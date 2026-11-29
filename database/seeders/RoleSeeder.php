@@ -14,27 +14,27 @@ class RoleSeeder extends Seeder
     {
         $roles = [
             [
-                'name' => 'Admin',
+                'name' => 'Admin / مدير النظام',
                 'slug' => 'admin',
                 'type' => 'system',
             ],
             [
-                'name' => 'Doctor',
+                'name' => 'Doctor / دكتور',
                 'slug' => 'doctor',
                 'type' => 'clinic',
             ],
             [
-                'name' => 'Nurse',
+                'name' => 'Nurse / ممرض',
                 'slug' => 'nurse',
                 'type' => 'clinic',
             ],
             [
-                'name' => 'Receptionist',
+                'name' => 'Receptionist / موظف استقبال',
                 'slug' => 'receptionist',
                 'type' => 'clinic',
             ],
             [
-                'name' => 'Patient',
+                'name' => 'Patient / مريض',
                 'slug' => 'patient',
                 'type' => 'system',
             ],

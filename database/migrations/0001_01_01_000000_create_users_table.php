@@ -18,7 +18,7 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->string('avatar')->nullable();
-            $table->string('avatar_public_id')->nullable();
+            $table->string('avatar_id')->nullable();
             $table->string('phone')->nullable()->unique();
             $table->foreignId('role_id')->nullable()->constrained()->nullOnDelete();
             $table->rememberToken();

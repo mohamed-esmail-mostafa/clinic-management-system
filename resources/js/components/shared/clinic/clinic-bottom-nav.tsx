@@ -12,7 +12,7 @@ import { Home, LayoutGrid, User } from 'lucide-react'
 
 
 export default function ClinicBottomNav() {
-    const { t } = useImport()
+    const { tClinic } = useImport()
     const { NAV_ITEMS } = useClinicNavlinks()
 
     // Don't show Home and Profile inside the Sheet
@@ -53,7 +53,7 @@ export default function ClinicBottomNav() {
                             <Home className="size-5" />
 
                             <span className="mt-1 text-[10px]">
-                                {t('clinics.sidebar.overview')}
+                                {tClinic('sidebar.overview')}
                             </span>
                         </Link>
 
@@ -75,7 +75,7 @@ export default function ClinicBottomNav() {
                             <User className="size-5" />
 
                             <span className="mt-1 text-[10px]">
-                                {t('clinics.sidebar.profile')}
+                                {tClinic('sidebar.profile')}
                             </span>
                         </Link>
                     </div>
@@ -86,7 +86,7 @@ export default function ClinicBottomNav() {
                     <SheetTrigger asChild>
                         <button
                             type="button"
-                            aria-label={t('clinics.sidebar.options')}
+                            aria-label={tClinic('sidebar.options')}
                             className="
                                 absolute
                                 left-1/2
@@ -136,7 +136,7 @@ export default function ClinicBottomNav() {
                     >
                         <SheetHeader className="mb-6">
                             <SheetTitle className="text-center">
-                                {t('clinics.sidebar.options')}
+                                {tClinic('sidebar.options')}
                             </SheetTitle>
                         </SheetHeader>
 
@@ -185,7 +185,7 @@ export default function ClinicBottomNav() {
                                                 font-medium
                                             "
                                         >
-                                            {t(item.key)}
+                                            {tClinic(item.key)}
                                         </span>
                                     </Link>
                                 )

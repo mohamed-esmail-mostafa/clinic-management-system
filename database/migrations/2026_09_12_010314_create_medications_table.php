@@ -13,10 +13,7 @@ return new class extends Migration
     {
         Schema::create('medications', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('clinic_id')
-                ->nullable()
-                ->constrained()
-                ->nullOnDelete();
+            $table->foreignId('clinic_id')->nullable()->constrained()->nullOnDelete();
             $table->string('name');
             $table->string('generic_name')->nullable();
             $table->string('form')->nullable();

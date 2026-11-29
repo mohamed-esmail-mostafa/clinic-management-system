@@ -18,6 +18,8 @@ return new class extends Migration
             $table->string('slug')->unique();
             $table->text('description_ar');
             $table->text('description_en');
+            $table->string("image")->nullable();
+            $table->string("image_id")->nullable();
             $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
