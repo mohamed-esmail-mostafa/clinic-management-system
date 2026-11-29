@@ -143,7 +143,6 @@
     }
 }
 
-/* html [lang="ar"] *{
+html[lang="ar"] * {
     font-family: "Cairo", sans-serif;
-    background-color: red !important;
-} */
+}

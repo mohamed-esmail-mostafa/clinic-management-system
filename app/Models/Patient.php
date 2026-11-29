@@ -48,10 +48,17 @@ class Patient extends Model
         return trim("{$this->first_name} {$this->last_name}");
     }
 
-    public function clinic(): BelongsTo
-    {
-        return $this->belongsTo(Clinic::class);
-    }
+    // public function clinic(): BelongsTo
+    // {
+    //     return $this->belongsTo(Clinic::class);
+    // }
+
+
+    public function clinics()
+{
+    return $this->belongsToMany(Clinic::class)
+        ->withTimestamps();
+}
 
     public function user(): BelongsTo
     {
