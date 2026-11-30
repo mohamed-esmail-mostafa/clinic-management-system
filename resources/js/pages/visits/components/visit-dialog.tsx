@@ -1,4 +1,11 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import { router } from '@inertiajs/react';
+import { useFormik } from 'formik';
+import { Activity, Pill, PlusCircle, Stethoscope, X } from 'lucide-react';
+import React, { useState, useMemo } from 'react';
+import { toast } from 'sonner';
+import * as Yup from 'yup';
+import InputError from '@/components/input-error';
+import { Button } from '@/components/ui/button';
 import {
     Dialog,
     DialogContent,
@@ -7,6 +14,8 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
     Select,
     SelectContent,
@@ -14,18 +23,10 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
-import { Activity, Pill, PlusCircle, Stethoscope, X } from 'lucide-react';
-import useImport from '@/hooks/use-import';
-import { useFormik } from 'formik';
-import * as Yup from 'yup';
-import { router } from '@inertiajs/react';
-import { toast } from 'sonner';
-import { Medication, Visit, VisitField, VisitFormValues } from '@/types';
 import useAuthClinics from '@/hooks/use-auth-clinics';
-import { Label } from '@/components/ui/label';
-import { Input } from '@/components/ui/input';
-import InputError from '@/components/input-error';
-import { Button } from '@/components/ui/button';
+import useImport from '@/hooks/use-import';
+import type { Medication, Visit, VisitField, VisitFormValues } from '@/types';
+import SearchableMedicationSelect from './searchable-medication-select';
 
 interface VisitDialogProps {
     isAddModalOpen: boolean;
@@ -44,24 +45,20 @@ export default function VisitDialog({
     medications = [],
     visit_fields = [],
 }: VisitDialogProps) {
-    const { t,tc ,tVisits} = useImport();
+    const { t, tc, tVisits } = useImport();
     const { authClinic } = useAuthClinics();
     const [prescriptions, setPrescriptions] = useState<
         Array<{ medication_id?: number | null; medication_name: string }>
-    >([]);
-
-    // Sync prescribed medications when modal opens or editingVisit changes
-    useEffect(() => {
-        if (editingVisit && editingVisit.visit_medications && editingVisit.visit_medications.length > 0) {
-            const existingMeds = editingVisit.visit_medications.map((vm) => ({
+    >(() => {
+        if (editingVisit?.visit_medications?.length) {
+            return editingVisit.visit_medications.map((vm) => ({
                 medication_id: vm.medication_id || null,
                 medication_name: vm.medication_name || '',
             }));
-            setPrescriptions(existingMeds);
-        } else {
-            setPrescriptions([{ medication_id: null, medication_name: '' }]);
         }
-    }, [editingVisit, isAddModalOpen]);
+
+        return [{ medication_id: null, medication_name: '' }];
+    });
 
     // Build initial custom fields values for Formik
     const initialCustomFields = useMemo(() => {
@@ -72,6 +69,7 @@ export default function VisitDialog({
             const matchedValue = visitValues.find(
                 (fv: any) => fv.visit_field_id === field.id
             );
+
             if (matchedValue && matchedValue.value !== null && matchedValue.value !== undefined) {
                 if (field.type === 'checkbox') {
                     try {
@@ -128,9 +126,11 @@ export default function VisitDialog({
         validationSchema,
         onSubmit: (values, { setSubmitting, resetForm }) => {
             const clinicSlug = authClinic?.slug;
+
             if (!clinicSlug || !patient?.id) {
                 toast.error('Missing clinic or patient parameters.');
                 setSubmitting(false);
+
                 return;
             }
 
@@ -194,20 +194,23 @@ export default function VisitDialog({
             setPrescriptions((prev) => {
                 const next = [...prev];
                 next[index] = { medication_id: null, medication_name: '' };
+
                 return next;
             });
+
             return;
         }
 
         const medId = Number(medicationIdStr);
         const found = medications.find((m: Medication) => m.id === medId);
+
         if (found) {
-            const fullName = `${found.name} ${
-                found.strength ? '(' + found.strength + (found.unit || '') + ')' : ''
-            }`.trim();
+            const fullName = `${found.name} ${found.strength ? '(' + found.strength + (found.unit || '') + ')' : ''
+                }`.trim();
             setPrescriptions((prev) => {
                 const next = [...prev];
                 next[index] = { medication_id: found.id, medication_name: fullName };
+
                 return next;
             });
         }
@@ -217,6 +220,7 @@ export default function VisitDialog({
         setPrescriptions((prev) => {
             const next = [...prev];
             next[index] = { ...next[index], medication_name: name };
+
             return next;
         });
     };
@@ -337,6 +341,7 @@ export default function VisitDialog({
                             {field.options?.map((opt) => {
                                 const currentList: string[] = Array.isArray(value) ? value : [];
                                 const isChecked = currentList.includes(opt.value);
+
                                 return (
                                     <label
                                         key={opt.id || opt.value}
@@ -560,41 +565,22 @@ export default function VisitDialog({
                                 {prescriptions.map((presc, idx) => (
                                     <div
                                         key={idx}
-                                        className="flex items-center gap-2 bg-white dark:bg-gray-900 p-2 rounded-xl border border-gray-200 dark:border-gray-800"
+                                        className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-white dark:bg-gray-900 p-2.5 rounded-xl border border-gray-200 dark:border-gray-800"
                                     >
                                         {medications.length > 0 && (
-                                            <div className="w-1/2">
-                                                <Select
-                                                    value={
+                                            <div className="w-full sm:w-1/2">
+                                                <SearchableMedicationSelect
+                                                    medications={medications}
+                                                    selectedMedicationId={
                                                         presc.medication_id
-                                                            ? String(presc.medication_id)
-                                                            : 'custom'
                                                     }
-                                                    onValueChange={(val) =>
-                                                        handleSelectMedication(idx, val)
+                                                    onSelect={(val) =>
+                                                        handleSelectMedication(
+                                                            idx,
+                                                            val,
+                                                        )
                                                     }
-                                                >
-                                                    <SelectTrigger className="h-9 text-xs rounded-xl">
-                                                        <SelectValue
-                                                            placeholder={tVisits(
-                                                                'select_medication',
-                                                            )}
-                                                        />
-                                                    </SelectTrigger>
-                                                    <SelectContent className="rounded-xl">
-                                                        <SelectItem value="custom">
-                                                            -- {tVisits('custom_name')} --
-                                                        </SelectItem>
-                                                        {medications.map((m: Medication) => (
-                                                            <SelectItem key={m.id} value={String(m.id)}>
-                                                                {m.name}{' '}
-                                                                {m.strength
-                                                                    ? `(${m.strength}${m.unit || ''})`
-                                                                    : ''}
-                                                            </SelectItem>
-                                                        ))}
-                                                    </SelectContent>
-                                                </Select>
+                                                />
                                             </div>
                                         )}
 
@@ -644,8 +630,8 @@ export default function VisitDialog({
                             {formik.isSubmitting
                                 ? tc('processing')
                                 : editingVisit
-                                ? tc('save')
-                                : tVisits('record_visit')}
+                                    ? tc('save')
+                                    : tVisits('record_visit')}
                         </Button>
                     </DialogFooter>
                 </form>

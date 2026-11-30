@@ -128,7 +128,7 @@ export default function VisitPrescription({ clinic, patient, visit }: VisitPresc
 
     return (
         <div
-            className="w-[800px] min-h-[1130px] bg-white text-slate-800 font-sans p-8 sm:p-10 flex flex-col justify-between border-t-8 border-[#133E87] border-x border-b border-slate-200 shadow-sm relative overflow-hidden select-none"
+            className="w-200 min-h-282.5 bg-white text-slate-800 font-sans p-8 sm:p-10 flex flex-col justify-between border-t-8 border-[#133E87] border-x border-b border-slate-200 shadow-sm relative overflow-hidden select-none"
             style={{ backgroundColor: '#ffffff', color: '#1e293b' }}
         >
             {/* ===================== HEADER ===================== */}
@@ -169,7 +169,8 @@ export default function VisitPrescription({ clinic, patient, visit }: VisitPresc
                                 crossOrigin="anonymous"
                             />
                         ) : (
-                            <MedicalLogoSilhouette className="w-20 h-20 text-[#133E87]" />
+                            // <MedicalLogoSilhouette className="w-20 h-20 text-[#133E87]" />
+                            null
                         )}
                         <span className="text-[10px] font-semibold text-[#133E87] tracking-wider mt-1 opacity-75">
                             {clinic?.name ? clinic.name.replace(/^دكتورة\s+|^د\.\s+/i, '') : 'Medical Clinic'}

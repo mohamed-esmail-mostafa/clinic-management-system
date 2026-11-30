@@ -29,5 +29,9 @@
     "no_phone_error": "Patient phone number is not available for WhatsApp sharing.",
     "no_medications_added": "No medications added yet. Click \"Add Medication\" above.",
     "generate_prescription": "Generate Prescription",
-    "record_visit":"Record Visit"
+    "record_visit":"Record Visit",
+    "view_prescription":"View Prescription",
+    "regenerate_prescription":"Regenerate Prescription",
+    "generating_prescription":"Generating Prescription Image",
+    "prescription_generated":"Prescription Generated Successfully"
   }
