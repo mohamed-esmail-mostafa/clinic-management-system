@@ -1,61 +1,14 @@
 import useAuthClinics from '@/hooks/use-auth-clinics';
 import ClinicLayout from '@/layouts/clinic-layout';
-import React, { useState, useMemo } from 'react';
-import { Visit, VisitField, VisitFormValues, VisitMedication } from '@/types/visit';
+import  { useState, useMemo } from 'react';
+import { Visit, VisitField } from '@/types/visit';
 import { Patient } from '@/types/patient';
 import { Medication } from '@/types/medication';
-import { useFormik } from 'formik';
-import * as Yup from 'yup';
-import { router, Link } from '@inertiajs/react';
-import { toast } from 'sonner';
+import { Link } from '@inertiajs/react';
 import useImport from '@/hooks/use-import';
-
-// UI Components
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent } from '@/components/ui/card';
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-} from '@/components/ui/dialog';
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from '@/components/ui/select';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-
-// Icons
-import {
-    Plus,
-    Pencil,
-    Trash2,
-    Search,
-    Stethoscope,
-    Calendar,
-    Clock,
-    Pill,
-    ArrowLeft,
-    ArrowRight,
-    CheckCircle2,
-    FileText,
-    AlertCircle,
-    User,
-    Activity,
-    PlusCircle,
-    X,
-    Share2,
-} from 'lucide-react';
+import {Plus,Stethoscope,ArrowLeft,ArrowRight} from 'lucide-react';
 import PageHeader from '@/components/shared/page-header';
-import InputError from '@/components/input-error';
 import VisitDialog from './components/visit-dialog';
 import VisitsTable from './components/visits-table';
 import VisitsStats from './components/visits-stats';
@@ -78,7 +31,7 @@ export default function PatientVisitsPage({
     visit_fields = [],
     custom_fields = [],
 }: Props) {
-    const { t, isRtl } = useImport();
+    const { t, isRtl,tVisits } = useImport();
     const { clinics } = useAuthClinics() as { clinics?: any[] };
     const allVisitFields = visit_fields.length > 0 ? visit_fields : custom_fields;
 
@@ -149,12 +102,14 @@ export default function PatientVisitsPage({
     const patientFullName = `${patient.first_name || ''} ${patient.last_name || ''}`.trim();
 
     return (
-        <ClinicLayout title={`${t('visits.title', 'Visits')} - ${patientFullName}`}>
+        <ClinicLayout title={`${tVisits('title')} - ${patientFullName}`}>
             <div className="space-y-6">
 
 
-                <PageHeader icon={<Stethoscope className="h-7 w-7 text-primary" />} title={`${patientFullName} - ${patient.patient_number}`}
-                    subtitle={t('visits.subtitle')}
+                <PageHeader 
+                    icon={<Stethoscope className="h-7 w-7 text-primary" />} 
+                    title={`${patientFullName} `}
+                    subtitle={tVisits('subtitle')}
                 >
                     <div className='flex gap-4 items-center'>
                         <Link
@@ -162,7 +117,7 @@ export default function PatientVisitsPage({
                             className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary dark:text-primary hover:underline mb-2"
                         >
                             {isRtl ? <ArrowRight className="h-3.5 w-3.5" /> : <ArrowLeft className="h-3.5 w-3.5" />}
-                            {t('visits.back_to_patients', 'Back to Patients')}
+                            {tVisits('back_to_patients')}
                         </Link>
 
                         <Button
@@ -170,7 +125,7 @@ export default function PatientVisitsPage({
 
                         >
                             <Plus className="h-4 w-4" />
-                            {t('visits.add_new', 'Add New Visit')}
+                            {tVisits('add_new')}
                         </Button>
                     </div>
                 </PageHeader>

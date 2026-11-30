@@ -4,14 +4,14 @@ import { Stethoscope,Activity, CheckCircle2, Calendar } from 'lucide-react';
 import React from 'react'
 
 export default function VisitsStats({stats}:any) {
-    const {t}=useImport();
+    const {tVisits}=useImport();
   return (
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <Card className="border-gray-200 dark:border-gray-800 shadow-xs">
                         <CardContent className="p-4 flex items-center justify-between">
                             <div>
                                 <p className="text-xs font-medium text-gray-500 dark:text-gray-400">
-                                    {t('visits.total', 'Total Visits')}
+                                    {tVisits('total')}
                                 </p>
                                 <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">
                                     {stats.total}
@@ -27,7 +27,7 @@ export default function VisitsStats({stats}:any) {
                         <CardContent className="p-4 flex items-center justify-between">
                             <div>
                                 <p className="text-xs font-medium text-gray-500 dark:text-gray-400">
-                                    {t('visits.examinations', 'Examinations')}
+                                    {tVisits('examinations')}
                                 </p>
                                 <p className="text-2xl font-bold text-blue-600 dark:text-blue-400 mt-1">
                                     {stats.examinations}
@@ -43,7 +43,7 @@ export default function VisitsStats({stats}:any) {
                         <CardContent className="p-4 flex items-center justify-between">
                             <div>
                                 <p className="text-xs font-medium text-gray-500 dark:text-gray-400">
-                                    {t('visits.follow_ups', 'Follow-ups')}
+                                    {tVisits('follow_ups')}
                                 </p>
                                 <p className="text-2xl font-bold text-purple-600 dark:text-purple-400 mt-1">
                                     {stats.followUps}
@@ -59,7 +59,7 @@ export default function VisitsStats({stats}:any) {
                         <CardContent className="p-4 flex items-center justify-between">
                             <div>
                                 <p className="text-xs font-medium text-gray-500 dark:text-gray-400">
-                                    {t('visits.last_visit', 'Latest Visit')}
+                                    {tVisits('last_visit')}
                                 </p>
                                 <p className="text-sm font-bold text-gray-900 dark:text-white mt-1">
                                     {stats.lastVisitDate ? new Date(stats.lastVisitDate).toLocaleDateString() : '-'}

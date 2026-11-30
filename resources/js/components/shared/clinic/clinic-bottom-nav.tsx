@@ -74,7 +74,7 @@ export default function ClinicBottomNav() {
                         >
                             <User className="size-5" />
 
-                            <span className="mt-1 text-[10px]">
+                            <span className="mt-1 text-[10px] text-nowrap">
                                 {tClinic('sidebar.profile')}
                             </span>
                         </Link>

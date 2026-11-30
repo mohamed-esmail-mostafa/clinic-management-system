@@ -7,6 +7,7 @@ export default function useImport() {
     const { t: tClinic } = useTranslation('clinics')
     const { t: tUsers } = useTranslation('users')
     const { t: tAdmin } = useTranslation('adminOverview')
+    const { t: tVisits } = useTranslation('visits')
     const { t: tDefault } = useTranslation('translation')
     const isRtl = i18n.language === 'ar';
 
@@ -58,6 +59,7 @@ export default function useImport() {
         tClinic,
         tUsers,
         tAdmin,
+        tVisits,
         i18n, 
         isRtl, 
         toggleLanguage, 

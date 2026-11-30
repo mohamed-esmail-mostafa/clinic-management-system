@@ -9,13 +9,14 @@ import enCommon from './locales/en/common.json'
 import enClinics from './locales/en/clinics.json'
 import enUsers from './locales/en/users.json'
 import enAdminOverview from './locales/en/admin-overview.json'
+import enVisits from './locales/en/visits.json'
 
 // Arabic translations
 import arCommon from './locales/ar/common.json'
 import arClinics from './locales/ar/clinics.json'
 import arUsers from './locales/ar/users.json'
 import arAdminOverview from './locales/ar/admin-overview.json'
-
+import arVisits from './locales/ar/visits.json'
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
@@ -26,14 +27,16 @@ i18n
         common: enCommon,
         clinics: enClinics,
         users: enUsers,
-        adminOverview: enAdminOverview
+        adminOverview: enAdminOverview,
+        visits:enVisits
       },
       ar: {
         translation: ar,
         common: arCommon,
         clinics: arClinics,
         users: arUsers,
-        adminOverview: arAdminOverview
+        adminOverview: arAdminOverview,
+        visits:arVisits
       },
     },
     fallbackLng: 'ar',
@@ -43,7 +46,8 @@ i18n
       'common',
       'clinics',
       'users',
-      'adminOverview'
+      'adminOverview',
+      'visits'
 
       // 'auth',
       // 'navigation',

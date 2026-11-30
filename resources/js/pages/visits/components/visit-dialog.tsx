@@ -44,7 +44,7 @@ export default function VisitDialog({
     medications = [],
     visit_fields = [],
 }: VisitDialogProps) {
-    const { t } = useImport();
+    const { t,tc ,tVisits} = useImport();
     const { authClinic } = useAuthClinics();
     const [prescriptions, setPrescriptions] = useState<
         Array<{ medication_id?: number | null; medication_name: string }>
@@ -278,7 +278,7 @@ export default function VisitDialog({
                             value={value || ''}
                             onValueChange={(val) => formik.setFieldValue(fieldName, val)}
                         >
-                            <SelectTrigger id={`custom_field_${field.id}`} className="h-9 text-xs rounded-xl">
+                            <SelectTrigger id={`custom_field_${field.id}`} className="h-9 text-xs rounded-xl w-full">
                                 <SelectValue placeholder={t('common.select', 'Select option')} />
                             </SelectTrigger>
                             <SelectContent className="rounded-xl">
@@ -462,11 +462,11 @@ export default function VisitDialog({
                     <DialogTitle className="text-xl font-bold flex items-center gap-2">
                         <Stethoscope className="h-5 w-5 text-primary" />
                         {editingVisit
-                            ? t('visits.edit', 'Edit Visit')
-                            : t('visits.add_new', 'Add New Visit')}
+                            ? tVisits('edit')
+                            : tVisits('add_new')}
                     </DialogTitle>
                     <DialogDescription>
-                        {t('visits.subtitle', 'Record clinical details, vital signs, and prescribed medications.')}
+                        {tVisits('subtitle')}
                     </DialogDescription>
                 </DialogHeader>
 
@@ -493,13 +493,13 @@ export default function VisitDialog({
 
                         <div>
                             <Label htmlFor="type" className="text-xs font-medium required">
-                                {t('visits.type', 'Visit Type')} *
+                                {tVisits('type')} *
                             </Label>
                             <Select
                                 value={formik.values.type}
                                 onValueChange={(val) => formik.setFieldValue('type', val)}
                             >
-                                <SelectTrigger className="mt-1 h-9 text-xs rounded-xl">
+                                <SelectTrigger className="mt-1 h-9 text-xs rounded-xl w-full">
                                     <SelectValue placeholder={t('visits.type', 'Select visit type')} />
                                 </SelectTrigger>
                                 <SelectContent className="rounded-xl">
@@ -537,7 +537,7 @@ export default function VisitDialog({
                         <div className="flex items-center justify-between">
                             <Label className="font-semibold text-sm flex items-center gap-1.5">
                                 <Pill className="h-4 w-4 text-primary" />
-                                {t('visits.prescribed_medications', 'Prescribed Medications (الروشتة)')}
+                                {tVisits('prescribed_medications')}
                             </Label>
                             <Button
                                 type="button"
@@ -547,13 +547,13 @@ export default function VisitDialog({
                                 className="h-8 rounded-lg gap-1 text-xs text-primary border-primary/20 hover:bg-primary/10 cursor-pointer"
                             >
                                 <PlusCircle className="h-3.5 w-3.5" />
-                                {t('visits.add_medication', 'Add Medication')}
+                                {tVisits('add_medication')}
                             </Button>
                         </div>
 
                         {prescriptions.length === 0 ? (
                             <p className="text-xs text-gray-400 italic text-center py-2">
-                                {t('visits.no_medications_added', 'No medications added yet.')}
+                                {tVisits('no_medications_added')}
                             </p>
                         ) : (
                             <div className="space-y-3">
@@ -576,15 +576,14 @@ export default function VisitDialog({
                                                 >
                                                     <SelectTrigger className="h-9 text-xs rounded-xl">
                                                         <SelectValue
-                                                            placeholder={t(
-                                                                'visits.select_medication',
-                                                                'Select medication...'
+                                                            placeholder={tVisits(
+                                                                'select_medication',
                                                             )}
                                                         />
                                                     </SelectTrigger>
                                                     <SelectContent className="rounded-xl">
                                                         <SelectItem value="custom">
-                                                            -- {t('visits.custom_name', 'Custom Name')} --
+                                                            -- {tVisits('custom_name')} --
                                                         </SelectItem>
                                                         {medications.map((m: Medication) => (
                                                             <SelectItem key={m.id} value={String(m.id)}>
@@ -635,7 +634,7 @@ export default function VisitDialog({
                             onClick={handleCloseModal}
                             className="rounded-xl h-10 px-4 cursor-pointer"
                         >
-                            {t('common.cancel', 'Cancel')}
+                            {tc('cancel')}
                         </Button>
                         <Button
                             type="submit"
@@ -643,10 +642,10 @@ export default function VisitDialog({
                             className="rounded-xl h-10 px-5 cursor-pointer shadow-xs"
                         >
                             {formik.isSubmitting
-                                ? t('common.processing', 'Processing...')
+                                ? tc('processing')
                                 : editingVisit
-                                ? t('common.save', 'Save Changes')
-                                : t('visits.record_visit', 'Record Visit')}
+                                ? tc('save')
+                                : tVisits('record_visit')}
                         </Button>
                     </DialogFooter>
                 </form>
