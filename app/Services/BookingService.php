@@ -29,7 +29,7 @@ class BookingService
                         ->orWhereHas('patient', function ($pq) use ($search) {
                             $pq->where('first_name', 'like', "%{$search}%")
                                 ->orWhere('last_name', 'like', "%{$search}%")
-                                ->orWhere('patient_number', 'like', "%{$search}%")
+                                // ->orWhere('patient_number', 'like', "%{$search}%")
                                 ->orWhere('phone', 'like', "%{$search}%");
                         });
                 });
@@ -142,7 +142,7 @@ class BookingService
                         ->orWhereHas('patient', function ($pq) use ($search) {
                             $pq->where('first_name', 'like', "%{$search}%")
                                 ->orWhere('last_name', 'like', "%{$search}%")
-                                ->orWhere('patient_number', 'like', "%{$search}%")
+                                // ->orWhere('patient_number', 'like', "%{$search}%")
                                 ->orWhere('phone', 'like', "%{$search}%");
                         })
                         ->orWhereHas('doctor', function ($dq) use ($search) {
