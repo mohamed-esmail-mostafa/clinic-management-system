@@ -26,7 +26,7 @@ import { Input } from '@/components/ui/input';
 
 
 export default function BookingDialog({ isAddModalOpen, setIsAddModalOpen, patientType, editingBooking ,setPatientType , doctors , handleCloseModal , patientList,todayStr}: any) {
-    const { t } = useImport()
+    const { t ,tc} = useImport()
     const { authClinic } = useAuthClinics()
 
 
@@ -176,7 +176,7 @@ export default function BookingDialog({ isAddModalOpen, setIsAddModalOpen, patie
                                 value={formik.values.patient_id ? String(formik.values.patient_id) : ''}
                                 onValueChange={(val) => formik.setFieldValue('patient_id', val)}
                             >
-                                <SelectTrigger className="h-9 text-xs">
+                                <SelectTrigger className="h-9 text-xs w-full">
                                     <SelectValue placeholder={t('bookings.select_patient', 'Select Patient')} />
                                 </SelectTrigger>
                                 <SelectContent className="max-h-56">
@@ -239,7 +239,7 @@ export default function BookingDialog({ isAddModalOpen, setIsAddModalOpen, patie
                                     formik.setFieldValue('doctor_id', val === 'none' ? '' : val)
                                 }
                             >
-                                <SelectTrigger className="h-9 text-xs">
+                                <SelectTrigger className="h-9 text-xs w-full">
                                     <SelectValue placeholder={t('bookings.select_doctor', 'Select Doctor')} />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -407,10 +407,10 @@ export default function BookingDialog({ isAddModalOpen, setIsAddModalOpen, patie
                             onClick={handleCloseModal}
                             disabled={formik.isSubmitting}
                         >
-                            {t('common.cancel', 'Cancel')}
+                            {tc('cancel')}
                         </Button>
                         <Button type="submit" disabled={formik.isSubmitting}>
-                            {formik.isSubmitting ? t('common.saving', 'Saving...') : t('common.save', 'Save')}
+                            {formik.isSubmitting ? tc('saving') : tc('save')}
                         </Button>
                     </DialogFooter>
                 </form>

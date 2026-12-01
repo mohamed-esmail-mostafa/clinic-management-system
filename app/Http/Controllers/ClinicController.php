@@ -252,7 +252,7 @@ class ClinicController extends Controller
 
         // Recent visits (up to 5)
         $recentVisits = Visit::where('clinic_id', $clinicId)
-            ->with('patient:id,first_name,last_name,patient_number,phone')
+            ->with('patient:id,first_name,last_name,phone')
             ->orderBy('visited_at', 'desc')
             ->take(5)
             ->get();

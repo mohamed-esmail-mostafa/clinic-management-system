@@ -18,16 +18,12 @@ import InstallAppButton from '@/components/shared/install-app-button';
 import MobileHomeAction from './components/mobile-home-action';
 
 export default function HomePage() {
-    const { isRtl } = useImport();
-    const { settings } = useWebsiteSetting();
-
-    const title = isRtl
-        ? (settings?.title_ar || '')
-        : (settings?.title_en || '');
-
+    const {t } = useImport();
+  
+    
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 font-sans selection:bg-primary selection:text-primary-foreground transition-colors duration-300">
-            <Head title={title} />
+            <Head title={t("landing.nav.home")} />
 
             {/* Navigation Header */}
             <Navbar />

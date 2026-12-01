@@ -189,7 +189,7 @@ export default function ClinicBasicInfoCard({
                     </div>
 
                     {/* Description */}
-                    {/* <div className="space-y-1.5 md:col-span-2">
+                    <div className="space-y-1.5 md:col-span-2">
                         <Label
                             htmlFor="description"
                             className="text-xs font-semibold text-gray-700 dark:text-gray-300 flex items-center gap-1.5"
@@ -205,9 +205,9 @@ export default function ClinicBasicInfoCard({
                             value={formik.values.description}
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
-                            className="w-full rounded-xl border border-gray-200 dark:border-gray-800 bg-transparent px-3 py-2 text-sm shadow-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                            
                         />
-                    </div> */}
+                    </div>
                 </div>
             </CardContent>
         </Card>

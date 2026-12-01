@@ -15,7 +15,8 @@
       "testimonials": "آراء العملاء",
       "contact": "تواصل معنا",
       "services": " الخدمات ",
-      "about": " من نحن "
+      "about": " من نحن ",
+        "home":" الرئيسية "
     },
     "stats": {
       "clinics": "+500 عيادة ومركز",
