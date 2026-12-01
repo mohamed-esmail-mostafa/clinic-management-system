@@ -6,6 +6,7 @@
     "actions": "Actions",
     "status": "Status",
     "required": "This field is required",
+    "phone-registed": "This Phone Already Registered",
     "processing": "Processing...",
     "success": "Success",
     "error": "Error",

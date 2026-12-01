@@ -11,6 +11,12 @@ use Inertia\Inertia;
 //     Route::inertia('dashboard', 'dashboard')->name('dashboard');
 // });
 
+
+// Route::get("/403" , function (){
+//     return Inertia::render("errors/403");
+// });
+
+
 require __DIR__.'/settings.php';
 require __DIR__.'/clinics.php';
 require __DIR__.'/roles.php';

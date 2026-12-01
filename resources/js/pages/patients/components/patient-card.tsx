@@ -19,7 +19,7 @@ import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 
 export default function PatientCard({ patient, custom_fields }: { patient: Patient, custom_fields: any }) {
-    const { t ,tc} = useImport()
+    const { t ,tc,tVisits} = useImport()
     const { authClinic } = useAuthClinics()
     const [viewingPatient, setViewingPatient] = useState<Patient | null>(null);
     const [deletingPatient, setDeletingPatient] = useState<Patient | null>(null);
@@ -256,7 +256,7 @@ export default function PatientCard({ patient, custom_fields }: { patient: Patie
                                 className="w-full text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 gap-1.5 h-8 cursor-pointer"
                             >
                                 <Stethoscope className="h-3.5 w-3.5" />
-                                {t('visits.title', 'Visits')}
+                                {tVisits('title')}
                             </Button>
                         </Link>
 

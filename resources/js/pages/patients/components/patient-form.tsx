@@ -21,6 +21,7 @@ import {
 } from '@/components/ui/select';
 import { Sliders, User, Save, ArrowLeft, ArrowRight, Loader2 } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
+import InputError from '@/components/input-error';
 
 interface PatientFormProps {
     clinic?: any;
@@ -29,7 +30,7 @@ interface PatientFormProps {
 }
 
 export default function PatientForm({ clinic, patient, custom_fields = [] }: PatientFormProps) {
-    const { t, isRtl,tc } = useImport();
+    const { t, isRtl, tc } = useImport();
     const [activeTab, setActiveTab] = useState<'basic' | 'emergency' | 'custom'>('basic');
 
     const clinicSlug = clinic?.slug || '';
@@ -133,7 +134,13 @@ export default function PatientForm({ clinic, patient, custom_fields = [] }: Pat
                         toast.success(t('patients.created_success', 'Patient created successfully!'));
                     },
                     onError: (errors) => {
-                        toast.error((Object.values(errors)[0] as string) || 'Error creating patient');
+                        const firstError = Object.values(errors)[0];
+                        toast.error((Object.values(errors)[0] as string));
+                        toast.error(tc(Object.values(errors)[0] as string));
+
+                        Object.entries(errors).forEach(([key, message]) => {
+                            formik.setFieldError(key, message);
+                        });
                     },
                     onFinish: () => setSubmitting(false),
                 });
@@ -329,22 +336,20 @@ export default function PatientForm({ clinic, patient, custom_fields = [] }: Pat
                     <button
                         type="button"
                         onClick={() => setActiveTab('basic')}
-                        className={`pb-2 text-sm font-medium transition-colors border-b-2 ${
-                            activeTab === 'basic'
-                                ? 'border-primary text-primary font-semibold'
-                                : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400'
-                        }`}
+                        className={`pb-2 text-sm font-medium transition-colors border-b-2 ${activeTab === 'basic'
+                            ? 'border-primary text-primary font-semibold'
+                            : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400'
+                            }`}
                     >
                         {t('patients.tab_basic')}
                     </button>
                     <button
                         type="button"
                         onClick={() => setActiveTab('emergency')}
-                        className={`pb-2 text-sm font-medium transition-colors border-b-2 ${
-                            activeTab === 'emergency'
-                                ? 'border-primary text-primary font-semibold'
-                                : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400'
-                        }`}
+                        className={`pb-2 text-sm font-medium transition-colors border-b-2 ${activeTab === 'emergency'
+                            ? 'border-primary text-primary font-semibold'
+                            : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400'
+                            }`}
                     >
                         {t('patients.tab_emergency', 'Emergency & Notes')}
                     </button>
@@ -352,11 +357,10 @@ export default function PatientForm({ clinic, patient, custom_fields = [] }: Pat
                         <button
                             type="button"
                             onClick={() => setActiveTab('custom')}
-                            className={`pb-2 text-sm font-medium transition-colors border-b-2 flex items-center gap-1.5 ${
-                                activeTab === 'custom'
-                                    ? 'border-primary text-primary font-semibold'
-                                    : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400'
-                            }`}
+                            className={`pb-2 text-sm font-medium transition-colors border-b-2 flex items-center gap-1.5 ${activeTab === 'custom'
+                                ? 'border-primary text-primary font-semibold'
+                                : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400'
+                                }`}
                         >
                             <Sliders className="h-3.5 w-3.5" />
                             {t('patients.tab_custom_fields')}
@@ -425,7 +429,7 @@ export default function PatientForm({ clinic, patient, custom_fields = [] }: Pat
                                 <div>
                                     <Label htmlFor="gender">{t('patients.gender', 'Gender')}</Label>
                                     <Select
-                            
+
                                         value={formik.values.gender || ''}
                                         onValueChange={(val) => formik.setFieldValue('gender', val)}
                                     >
@@ -463,6 +467,9 @@ export default function PatientForm({ clinic, patient, custom_fields = [] }: Pat
                                         onChange={formik.handleChange}
                                         className="mt-1"
                                     />
+                                    {formik.errors.phone && (
+                                        <InputError message={tc(`${formik.errors.phone}`)} />
+                                    )}
                                 </div>
 
                                 <div>
@@ -580,7 +587,7 @@ export default function PatientForm({ clinic, patient, custom_fields = [] }: Pat
                                     className="w-full mt-1 p-3 text-sm border rounded-md bg-background focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary"
                                     placeholder={t('patients.notes_placeholder', '')}
                                 />
-                                
+
                             </div>
                         </div>
                     )}

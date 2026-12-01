@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StorePatientRequest extends FormRequest
 {
@@ -20,12 +21,17 @@ class StorePatientRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'patient_number' => ['nullable', 'string', 'max:255', 'unique:patients,patient_number'],
+        
             'first_name' => ['required', 'string', 'max:255'],
             'last_name' => ['required', 'string', 'max:255'],
             'gender' => ['nullable', 'string', 'in:male,female,other'],
             'date_of_birth' => ['nullable', 'date'],
-            'phone' => ['nullable', 'string', 'max:255'],
+            'phone' => [
+                'nullable',
+                'string',
+                'max:255',
+                Rule::unique('patients', 'phone'),
+            ],
             'secondary_phone' => ['nullable', 'string', 'max:255'],
             'address' => ['nullable', 'string'],
             'emergency_contact_name' => ['nullable', 'string', 'max:255'],
@@ -36,6 +42,14 @@ class StorePatientRequest extends FormRequest
             'marital_status' => ['nullable', 'string', 'in:single,married,divorced,widowed'],
             'is_active' => ['nullable', 'boolean'],
             'custom_fields' => ['nullable', 'array'],
+        ];
+    }
+
+     public function messages(): array
+    {
+        return [
+            // 'phone.unique' => 'This phone number is already registered.',
+            'phone.unique' => 'phone-registed',
         ];
     }
 }
