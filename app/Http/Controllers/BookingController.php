@@ -61,6 +61,7 @@ class BookingController extends Controller
 
     public function store(StoreBookingRequest $request, string $slug): RedirectResponse
     {
+    
         $clinic = $this->clinic_service->getClinic($slug);
         $this->booking_service->createBooking($clinic, $request->validated());
         return redirect()->back();

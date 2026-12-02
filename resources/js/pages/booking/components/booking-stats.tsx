@@ -9,7 +9,7 @@ export default function BookingStats({statusFilter,setStatusFilter,stats}:any) {
     <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
                     {/* Total Today */}
                     <Card
-                        className={`cursor-pointer transition-all border-l-4 border-l-primary hover:shadow-md ${
+                        className={`cursor-pointer transition-all border-l-2 border-l-primary hover:shadow-md ${
                             statusFilter === 'all' ? 'ring-2 ring-primary/40' : ''
                         }`}
                         onClick={() => setStatusFilter('all')}
@@ -34,7 +34,7 @@ export default function BookingStats({statusFilter,setStatusFilter,stats}:any) {
 
                     {/* Pending Queue */}
                     <Card
-                        className={`cursor-pointer transition-all border-l-4 border-l-amber-500 hover:shadow-md ${
+                        className={`cursor-pointer transition-all border-l-2 border-l-amber-500 hover:shadow-md  ${
                             statusFilter === 'pending' ? 'ring-2 ring-amber-500/50' : ''
                         }`}
                         onClick={() => setStatusFilter('pending')}
@@ -67,7 +67,7 @@ export default function BookingStats({statusFilter,setStatusFilter,stats}:any) {
 
                     {/* Confirmed / Ready */}
                     <Card
-                        className={`cursor-pointer transition-all border-l-4 border-l-emerald-500 hover:shadow-md ${
+                        className={`cursor-pointer transition-all border-l-2 border-l-emerald-500 hover:shadow-md ${
                             statusFilter === 'confirmed' ? 'ring-2 ring-emerald-500/50' : ''
                         }`}
                         onClick={() => setStatusFilter('confirmed')}
@@ -92,7 +92,7 @@ export default function BookingStats({statusFilter,setStatusFilter,stats}:any) {
 
                     {/* Completed Bookings */}
                     <Card
-                        className={`cursor-pointer transition-all border-l-4 border-l-blue-500 hover:shadow-md ${
+                        className={`cursor-pointer transition-all border-l-2 border-l-blue-500 hover:shadow-md ${
                             statusFilter === 'completed' ? 'ring-2 ring-blue-500/50' : ''
                         }`}
                         onClick={() => setStatusFilter('completed')}

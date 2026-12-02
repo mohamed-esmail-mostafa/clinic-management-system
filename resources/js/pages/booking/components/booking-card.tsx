@@ -26,7 +26,7 @@ import {
 } from '@/components/ui/dialog';
 
 export default function BookingCard({ booking, index }: any) {
-    const { t } = useImport()
+    const { t ,tc} = useImport()
     const [deletingBooking, setDeletingBooking] = useState<Booking | null>(null);
     const [isDeleting, setIsDeleting] = useState(false);
     const { authClinic } = useAuthClinics()
@@ -40,7 +40,7 @@ export default function BookingCard({ booking, index }: any) {
     const isConfirmed = booking.status === 'confirmed';
 
 
-
+console.log(booking)
 
     const getInitials = (name?: string) => {
         if (!name) return 'P';
@@ -146,7 +146,7 @@ export default function BookingCard({ booking, index }: any) {
     return (
         <>
         <Card
-            className={`h-full min-w-0 overflow-hidden border-t-4 transition-all duration-200 hover:shadow-md ${
+            className={`h-full min-w-0 overflow-hidden border-t-2 transition-all duration-200 hover:shadow-md ${
                 isCompleted
                     ? 'border-t-blue-500 bg-blue-50/20 dark:bg-blue-950/10'
                     : isConfirmed
@@ -391,7 +391,7 @@ export default function BookingCard({ booking, index }: any) {
                         onClick={() => setDeletingBooking(null)}
                         disabled={isDeleting}
                     >
-                        {t('common.cancel', 'Cancel')}
+                        {tc('cancel')}
                     </Button>
 
                     <Button
@@ -400,8 +400,8 @@ export default function BookingCard({ booking, index }: any) {
                         disabled={isDeleting}
                     >
                         {isDeleting
-                            ? t('common.deleting', 'Deleting...')
-                            : t('common.delete', 'Delete')}
+                            ? tc('deleting')
+                            : tc('delete')}
                     </Button>
                 </DialogFooter>
             </DialogContent>

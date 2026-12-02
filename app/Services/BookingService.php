@@ -52,6 +52,7 @@ class BookingService
 
     public function createBooking(Clinic $clinic, array $data): Booking
     {
+        
         $booking = new Booking;
         $booking->clinic_id = $clinic->id;
         $booking->patient_id = ! empty($data['patient_id']) ? $data['patient_id'] : null;

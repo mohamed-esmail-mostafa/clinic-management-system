@@ -34,6 +34,7 @@ class UpdateBookingRequest extends FormRequest
             'booking_source' => ['nullable', 'string', 'in:patient,reception'],
             'booked_by' => ['nullable', 'string', 'max:255'],
             'notes' => ['nullable', 'string'],
+            'amount'=>["nullable"]
         ];
     }
 }
