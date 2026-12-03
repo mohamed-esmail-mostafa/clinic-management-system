@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 import { City, CityFormValues } from '@/types/city';
 import useImport from '@/hooks/use-import';
 export default function useCities({cities,governorates}:any) {
-    const { t, isRtl, tc } = useImport();
+    const { t, tc } = useImport();
     const [searchTerm, setSearchTerm] = useState('');
     const [governorateFilter, setGovernorateFilter] = useState<string>('all');
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);

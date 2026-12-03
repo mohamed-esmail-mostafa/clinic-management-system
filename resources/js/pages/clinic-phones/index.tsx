@@ -11,26 +11,10 @@ import { toast } from 'sonner';
 // UI Components
 import PageHeader from '@/components/shared/page-header';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+
 import { Switch } from '@/components/ui/switch';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-} from '@/components/ui/dialog';
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from '@/components/ui/select';
 
 // Icons
 import {
@@ -38,199 +22,50 @@ import {
     Plus,
     Pencil,
     Trash2,
-    Search,
     Star,
-    CheckCircle2,
-    XCircle,
-    AlertCircle,
     Smartphone,
     PhoneCall,
     Flame,
     MessageCircle,
 } from 'lucide-react';
+import StatsCards from './components/stats-cards';
+import FilterSearch from './components/filter-search';
+import NoPhoneFound from './components/no-phone-found';
+import PhoneDialog from './components/phone-dialog';
+import DeleteDialog from '@/components/ui/delete-dialog';
+import useClinicPhones from './hooks/use-clinic-phones';
 
 interface Props {
-    clinic?: any;
     phones?: ClinicPhone[];
 }
 
-const PHONE_TYPES = [
-    { value: 'phone', labelKey: 'clinic_phones.types.phone', defaultLabel: 'General Phone' },
-    { value: 'mobile', labelKey: 'clinic_phones.types.mobile', defaultLabel: 'Mobile' },
-    { value: 'landline', labelKey: 'clinic_phones.types.landline', defaultLabel: 'Landline' },
-    { value: 'emergency', labelKey: 'clinic_phones.types.emergency', defaultLabel: 'Emergency' },
-    { value: 'whatsapp', labelKey: 'clinic_phones.types.whatsapp', defaultLabel: 'WhatsApp Only' },
-    { value: 'hotline', labelKey: 'clinic_phones.types.hotline', defaultLabel: 'Hotline' },
-];
 
-export default function ClinicPhones({ clinic, phones = [] }: Props) {
-    const { t , tc} = useImport();
-    const { authClinic } = useAuthClinics();
-    const clinicSlug = clinic?.slug || authClinic?.slug;
 
-    const [searchTerm, setSearchTerm] = useState('');
-    const [selectedType, setSelectedType] = useState<string>('all');
-    const [isModalOpen, setIsModalOpen] = useState(false);
-    const [editingPhone, setEditingPhone] = useState<ClinicPhone | null>(null);
-    const [deletingPhone, setDeletingPhone] = useState<ClinicPhone | null>(null);
-    const [isDeleting, setIsDeleting] = useState(false);
-
-    // Stats
-    const stats = useMemo(() => {
-        return {
-            total: phones.length,
-            active: phones.filter((p) => p.is_active).length,
-            inactive: phones.filter((p) => !p.is_active).length,
-            whatsapp: phones.filter((p) => p.is_whatsapp).length,
-            primary: phones.find((p) => p.is_primary)?.phone || '-',
-        };
-    }, [phones]);
-
-    // Filtered Phones
-    const filteredPhones = useMemo(() => {
-        return phones.filter((item) => {
-            const matchesSearch =
-                item.phone.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                (item.label && item.label.toLowerCase().includes(searchTerm.toLowerCase())) ||
-                (item.country_code && item.country_code.toLowerCase().includes(searchTerm.toLowerCase()));
-
-            const matchesType = selectedType === 'all' || item.type === selectedType;
-
-            return matchesSearch && matchesType;
-        });
-    }, [phones, searchTerm, selectedType]);
-
-    // Formik & Yup
-    const validationSchema = Yup.object({
-        phone: Yup.string().trim().required(tc('required')),
-        country_code: Yup.string().nullable(),
-        type: Yup.string().required(tc('required')),
-        label: Yup.string().nullable(),
-        is_whatsapp: Yup.boolean().default(false),
-        is_primary: Yup.boolean().default(false),
-        is_active: Yup.boolean().default(true),
-        sort_order: Yup.number().typeError(tc('number_required')).min(0).default(0),
-    });
-
-    const initialValues: ClinicPhoneFormValues = {
-        phone: editingPhone?.phone || '',
-        country_code: editingPhone?.country_code || '+20',
-        type: editingPhone?.type || 'phone',
-        label: editingPhone?.label || '',
-        is_whatsapp: editingPhone ? Boolean(editingPhone.is_whatsapp) : false,
-        is_primary: editingPhone ? Boolean(editingPhone.is_primary) : false,
-        is_active: editingPhone ? Boolean(editingPhone.is_active) : true,
-        sort_order: editingPhone?.sort_order ?? 0,
-    };
-
-    const formik = useFormik<ClinicPhoneFormValues>({
-        initialValues,
-        enableReinitialize: true,
-        validationSchema,
-        onSubmit: (values, { setSubmitting, resetForm }) => {
-            if (!clinicSlug) {
-                toast.error('Clinic slug is missing.');
-                setSubmitting(false);
-                return;
-            }
-
-            if (editingPhone) {
-                // Update Phone
-                router.put(`/clinic/${clinicSlug}/phones/${editingPhone.id}`, values as any, {
-                    onSuccess: () => {
-                        toast.success(t('clinic_phones.updated_success'));
-                        handleCloseModal();
-                    },
-                    onError: (errors) => {
-                        toast.error((Object.values(errors)[0] as string));
-                    },
-                    onFinish: () => setSubmitting(false),
-                });
-            } else {
-                // Create Phone
-                router.post(`/clinic/${clinicSlug}/phones`, values as any, {
-                    onSuccess: () => {
-                        toast.success(t('clinic_phones.created_success'));
-                        handleCloseModal();
-                        resetForm();
-                    },
-                    onError: (errors) => {
-                        toast.error((Object.values(errors)[0] as string) );
-                    },
-                    onFinish: () => setSubmitting(false),
-                });
-            }
-        },
-    });
-
-    const handleCloseModal = () => {
-        setIsModalOpen(false);
-        setEditingPhone(null);
-        formik.resetForm();
-    };
-
-    const handleOpenEdit = (phoneItem: ClinicPhone) => {
-        setEditingPhone(phoneItem);
-        setIsModalOpen(true);
-    };
-
-    const handleToggleStatus = (phoneItem: ClinicPhone) => {
-        if (!clinicSlug) return;
-        router.patch(`/clinic/${clinicSlug}/phones/${phoneItem.id}/toggle-status`, {}, {
-            onSuccess: () => {
-                toast.success(t('clinic_phones.status_updated', 'Phone status updated successfully!'));
-            },
-            onError: () => {
-                toast.error('Failed to update phone status');
-            },
-        });
-    };
-
-    const handleTogglePrimary = (phoneItem: ClinicPhone) => {
-        if (!clinicSlug) return;
-        router.patch(`/clinic/${clinicSlug}/phones/${phoneItem.id}/toggle-primary`, {}, {
-            onSuccess: () => {
-                toast.success(t('clinic_phones.primary_updated', 'Primary phone updated successfully!'));
-            },
-            onError: () => {
-                toast.error('Failed to set primary phone');
-            },
-        });
-    };
-
-    const handleDelete = () => {
-        if (!deletingPhone || !clinicSlug) return;
-
-        setIsDeleting(true);
-        router.delete(`/clinic/${clinicSlug}/phones/${deletingPhone.id}`, {
-            onSuccess: () => {
-                toast.success(t('clinic_phones.deleted_success', 'Phone number deleted successfully!'));
-                setDeletingPhone(null);
-            },
-            onError: () => {
-                toast.error('Failed to delete phone number');
-            },
-            onFinish: () => setIsDeleting(false),
-        });
-    };
-
-    // Helper for type icons
-    const getTypeIcon = (type: string) => {
-        switch (type) {
-            case 'mobile':
-                return <Smartphone className="h-4 w-4 text-primary" />;
-            case 'landline':
-                return <PhoneCall className="h-4 w-4 text-primary" />;
-            case 'emergency':
-            case 'hotline':
-                return <Flame className="h-4 w-4 text-red-500" />;
-            case 'whatsapp':
-                return <MessageCircle className="h-4 w-4 text-emerald-600" />;
-            default:
-                return <Phone className="h-4 w-4 text-primary" />;
-        }
-    };
-
+export default function ClinicPhones({ phones = [] }: Props) {
+    const { t, tc } = useImport();
+    const {
+        setEditingPhone,
+        setIsModalOpen,
+        stats,
+        searchTerm,
+        setSearchTerm,
+        selectedType,
+        setSelectedType,
+        PHONE_TYPES,
+        filteredPhones,
+        isModalOpen,
+        handleCloseModal,
+        editingPhone,
+        formik,
+        deletingPhone,
+        setIsDeleting,
+        handleDelete,
+        getTypeIcon,
+        handleTogglePrimary,
+        handleToggleStatus,
+        handleOpenEdit,
+        setDeletingPhone
+    } =useClinicPhones({phones})
     return (
         <ClinicLayout>
             <div className="space-y-6">
@@ -238,10 +73,7 @@ export default function ClinicPhones({ clinic, phones = [] }: Props) {
                 <PageHeader
                     icon={<Phone className="h-7 w-7 text-primary" />}
                     title={t('clinic_phones.title', 'Clinic Phone Numbers')}
-                    subtitle={t(
-                        'clinic_phones.subtitle',
-                        'Manage direct phone lines, WhatsApp numbers, emergency hotlines, and reception contacts.'
-                    )}
+                    subtitle={t('clinic_phones.subtitle')}
                 >
                     <Button
                         onClick={() => {
@@ -251,162 +83,41 @@ export default function ClinicPhones({ clinic, phones = [] }: Props) {
                         className="gap-2 shrink-0"
                     >
                         <Plus className="h-4 w-4" />
-                        {t('clinic_phones.add_new', 'Add Phone Number')}
+                        {t('clinic_phones.add_new')}
                     </Button>
                 </PageHeader>
 
                 {/* Stats Cards */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <Card className="shadow-xs">
-                        <CardContent className="p-4 flex items-center justify-between">
-                            <div>
-                                <p className="text-xs font-medium text-muted-foreground">
-                                    {t('clinic_phones.total', 'Total Numbers')}
-                                </p>
-                                <p className="text-2xl font-bold mt-1">
-                                    {stats.total}
-                                </p>
-                            </div>
-                            <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
-                                <Phone className="h-5 w-5" />
-                            </div>
-                        </CardContent>
-                    </Card>
-
-                    <Card className="shadow-xs">
-                        <CardContent className="p-4 flex items-center justify-between">
-                            <div>
-                                <p className="text-xs font-medium text-muted-foreground">
-                                    {t('clinic_phones.primary_count', 'Primary Line')}
-                                </p>
-                                <p className="text-lg font-bold text-primary mt-1 font-mono truncate max-w-[150px]">
-                                    {stats.primary}
-                                </p>
-                            </div>
-                            <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
-                                <Star className="h-5 w-5 fill-primary" />
-                            </div>
-                        </CardContent>
-                    </Card>
-
-                    <Card className="shadow-xs">
-                        <CardContent className="p-4 flex items-center justify-between">
-                            <div>
-                                <p className="text-xs font-medium text-muted-foreground">
-                                    {t('clinic_phones.whatsapp_count', 'WhatsApp Lines')}
-                                </p>
-                                <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">
-                                    {stats.whatsapp}
-                                </p>
-                            </div>
-                            <div className="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950/40 flex items-center justify-center text-emerald-600">
-                                <MessageCircle className="h-5 w-5" />
-                            </div>
-                        </CardContent>
-                    </Card>
-
-                    <Card className="shadow-xs">
-                        <CardContent className="p-4 flex items-center justify-between">
-                            <div>
-                                <p className="text-xs font-medium text-muted-foreground">
-                                    {t('clinic_phones.active_count', 'Active Lines')}
-                                </p>
-                                <p className="text-2xl font-bold text-primary mt-1">
-                                    {stats.active}
-                                </p>
-                            </div>
-                            <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
-                                <CheckCircle2 className="h-5 w-5" />
-                            </div>
-                        </CardContent>
-                    </Card>
-                </div>
+                <StatsCards stats={stats} />
 
                 {/* Filters and Search */}
-                <Card className="shadow-xs">
-                    <CardContent className="p-4">
-                        <div className="flex flex-col sm:flex-row gap-3 items-center justify-between">
-                            {/* Search */}
-                            <div className="relative w-full sm:w-80">
-                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                                <Input
-                                    placeholder={t('clinic_phones.search_placeholder', 'Search phone numbers, labels...')}
-                                    value={searchTerm}
-                                    onChange={(e) => setSearchTerm(e.target.value)}
-                                    className="pl-9"
-                                />
-                            </div>
-
-                            {/* Type Filter */}
-                            <div className="w-full sm:w-48">
-                                <Select value={selectedType} onValueChange={setSelectedType}>
-                                    <SelectTrigger>
-                                        <SelectValue placeholder={t('clinic_phones.type_placeholder', 'Filter by type')} />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        <SelectItem value="all">
-                                            {t('common.all_types', 'All Types')}
-                                        </SelectItem>
-                                        {PHONE_TYPES.map((pt) => (
-                                            <SelectItem key={pt.value} value={pt.value}>
-                                                {t(pt.labelKey, pt.defaultLabel)}
-                                            </SelectItem>
-                                        ))}
-                                    </SelectContent>
-                                </Select>
-                            </div>
-                        </div>
-                    </CardContent>
-                </Card>
+                <FilterSearch
+                    searchTerm={searchTerm}
+                    setSearchTerm={setSearchTerm}
+                    selectedType={selectedType}
+                    setSelectedType={setSelectedType}
+                    PHONE_TYPES={PHONE_TYPES}
+                />
 
                 {/* Phones Grid */}
                 {filteredPhones.length === 0 ? (
-                    <Card className="p-12 text-center shadow-xs">
-                        <CardContent className="p-0 flex flex-col items-center justify-center">
-                            <div className="w-12 h-12 rounded-full bg-muted/60 flex items-center justify-center mb-3">
-                                <Phone className="h-6 w-6 text-muted-foreground/60" />
-                            </div>
-                            <h3 className="text-base font-semibold text-foreground">
-                                {t('clinic_phones.no_phones', 'No phone numbers found.')}
-                            </h3>
-                            <p className="text-xs text-muted-foreground mt-1 max-w-sm">
-                                {searchTerm || selectedType !== 'all'
-                                    ? t('common.try_adjusting_search', 'Try adjusting your search or filter to find what you are looking for.')
-                                    : t('clinic_phones.subtitle', 'Manage direct phone lines, WhatsApp numbers, emergency hotlines, and reception contacts.')}
-                            </p>
-                            {!searchTerm && selectedType === 'all' && (
-                                <Button
-                                    onClick={() => {
-                                        setEditingPhone(null);
-                                        setIsModalOpen(true);
-                                    }}
-                                    className="mt-4 gap-1.5"
-                                    size="sm"
-                                >
-                                    <Plus className="h-4 w-4" />
-                                    {t('clinic_phones.add_new', 'Add Phone Number')}
-                                </Button>
-                            )}
-                        </CardContent>
-                    </Card>
+                    <NoPhoneFound />
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-                        {filteredPhones.map((item, idx) => (
+                        {filteredPhones.map((item:ClinicPhone, idx:number) => (
                             <Card
                                 key={item.id}
-                                className={`p-0 gap-0 shadow-xs border transition-all duration-200 hover:shadow-md ${
-                                    item.is_primary ? 'border-primary/50 bg-primary/[0.02]' : ''
-                                } ${!item.is_active ? 'opacity-70 bg-muted/30' : ''}`}
+                                className={`p-0 gap-0 shadow-xs border transition-all duration-200 hover:shadow-md ${item.is_primary ? 'border-primary/50 bg-primary/[0.02]' : ''
+                                    } ${!item.is_active ? 'opacity-70 bg-muted/30' : ''}`}
                             >
                                 {/* Card Header */}
                                 <div className="p-4 pb-3 flex items-start justify-between gap-3 border-b">
                                     <div className="flex items-center gap-2.5 min-w-0">
                                         <div
-                                            className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                                                item.is_primary
-                                                    ? 'bg-primary text-primary-foreground'
-                                                    : 'bg-primary/10 text-primary'
-                                            }`}
+                                            className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${item.is_primary
+                                                ? 'bg-primary text-primary-foreground'
+                                                : 'bg-primary/10 text-primary'
+                                                }`}
                                         >
                                             {getTypeIcon(item.type)}
                                         </div>
@@ -439,11 +150,10 @@ export default function ClinicPhones({ clinic, phones = [] }: Props) {
                                             className="h-8 w-8 text-primary"
                                         >
                                             <Star
-                                                className={`h-4 w-4 ${
-                                                    item.is_primary
-                                                        ? 'fill-primary text-primary'
-                                                        : 'text-muted-foreground'
-                                                }`}
+                                                className={`h-4 w-4 ${item.is_primary
+                                                    ? 'fill-primary text-primary'
+                                                    : 'text-muted-foreground'
+                                                    }`}
                                             />
                                         </Button>
                                         <Switch
@@ -499,11 +209,10 @@ export default function ClinicPhones({ clinic, phones = [] }: Props) {
 
                                         <Badge
                                             variant={item.is_active ? 'default' : 'secondary'}
-                                            className={`text-[11px] font-normal ${
-                                                item.is_active
-                                                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/20'
-                                                    : 'text-muted-foreground'
-                                            }`}
+                                            className={`text-[11px] font-normal ${item.is_active
+                                                ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/20'
+                                                : 'text-muted-foreground'
+                                                }`}
                                         >
                                             {item.is_active
                                                 ? tc('active')
@@ -540,207 +249,23 @@ export default function ClinicPhones({ clinic, phones = [] }: Props) {
             </div>
 
             {/* Create / Edit Dialog using Formik and Yup */}
-            <Dialog open={isModalOpen} onOpenChange={handleCloseModal}>
-                <DialogContent className="max-w-md">
-                    <DialogHeader>
-                        <DialogTitle className="text-xl font-bold flex items-center gap-2">
-                            <Phone className="h-5 w-5 text-primary" />
-                            {editingPhone
-                                ? t('clinic_phones.edit', 'Edit Phone Number')
-                                : t('clinic_phones.add_new', 'Add Phone Number')}
-                        </DialogTitle>
-                    </DialogHeader>
-
-                    <form onSubmit={formik.handleSubmit} className="space-y-4 pt-2">
-                        {/* Phone Number */}
-                        <div>
-                            <Label htmlFor="phone">
-                                {t('clinic_phones.phone', 'Phone Number')} *
-                            </Label>
-                            <Input
-                                id="phone"
-                                name="phone"
-                                placeholder={t('clinic_phones.phone_placeholder', 'e.g. 01012345678')}
-                                value={formik.values.phone}
-                                onChange={formik.handleChange}
-                                onBlur={formik.handleBlur}
-                                className="mt-1 font-mono"
-                            />
-                            {formik.touched.phone && formik.errors.phone && (
-                                <p className="text-xs text-destructive mt-1">{formik.errors.phone}</p>
-                            )}
-                        </div>
-
-                        {/* Country Code and Type */}
-                        <div className="grid grid-cols-2 gap-3">
-                            <div>
-                                <Label htmlFor="country_code">
-                                    {t('clinic_phones.country_code', 'Country Code')}
-                                </Label>
-                                <Input
-                                    id="country_code"
-                                    name="country_code"
-                                    placeholder={t('clinic_phones.country_code_placeholder', 'e.g. +20')}
-                                    value={formik.values.country_code}
-                                    onChange={formik.handleChange}
-                                    className="mt-1 font-mono"
-                                />
-                            </div>
-
-                            <div>
-                                <Label htmlFor="type">
-                                    {t('clinic_phones.type', 'Phone Type')} *
-                                </Label>
-                                <Select
-                                    value={formik.values.type}
-                                    onValueChange={(val) => formik.setFieldValue('type', val)}
-                                >
-                                    <SelectTrigger className="mt-1">
-                                        <SelectValue placeholder={t('clinic_phones.type_placeholder', 'Select type')} />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        {PHONE_TYPES.map((pt) => (
-                                            <SelectItem key={pt.value} value={pt.value}>
-                                                {t(pt.labelKey, pt.defaultLabel)}
-                                            </SelectItem>
-                                        ))}
-                                    </SelectContent>
-                                </Select>
-                            </div>
-                        </div>
-
-                        {/* Label / Description */}
-                        <div>
-                            <Label htmlFor="label">
-                                {t('clinic_phones.label', 'Label / Description')}
-                            </Label>
-                            <Input
-                                id="label"
-                                name="label"
-                                placeholder={t('clinic_phones.label_placeholder', 'e.g. Main Reception')}
-                                value={formik.values.label}
-                                onChange={formik.handleChange}
-                                className="mt-1"
-                            />
-                        </div>
-
-                        {/* Sort Order */}
-                        <div>
-                            <Label htmlFor="sort_order">
-                                {t('clinic_phones.sort_order', 'Sort Order')}
-                            </Label>
-                            <Input
-                                id="sort_order"
-                                name="sort_order"
-                                type="number"
-                                min={0}
-                                value={formik.values.sort_order}
-                                onChange={formik.handleChange}
-                                className="mt-1 font-mono"
-                            />
-                        </div>
-
-                        {/* WhatsApp Toggle */}
-                        <div className="flex items-center justify-between pt-2 border-t">
-                            <div>
-                                <Label htmlFor="is_whatsapp" className="cursor-pointer font-medium text-sm">
-                                    {t('clinic_phones.is_whatsapp', 'WhatsApp Enabled')}
-                                </Label>
-                                <p className="text-xs text-muted-foreground">
-                                    {t('clinic_phones.is_whatsapp_desc', 'This number is active on WhatsApp')}
-                                </p>
-                            </div>
-                            <Switch
-                                id="is_whatsapp"
-                                checked={formik.values.is_whatsapp}
-                                onCheckedChange={(val) => formik.setFieldValue('is_whatsapp', val)}
-                            />
-                        </div>
-
-                        {/* Primary Phone Toggle */}
-                        <div className="flex items-center justify-between pt-2 border-t">
-                            <div>
-                                <Label htmlFor="is_primary" className="cursor-pointer font-medium text-sm">
-                                    {t('clinic_phones.is_primary', 'Primary Number')}
-                                </Label>
-                                <p className="text-xs text-muted-foreground">
-                                    {t('clinic_phones.is_primary_desc', 'Main clinic contact shown on prescriptions')}
-                                </p>
-                            </div>
-                            <Switch
-                                id="is_primary"
-                                checked={formik.values.is_primary}
-                                onCheckedChange={(val) => formik.setFieldValue('is_primary', val)}
-                            />
-                        </div>
-
-                        {/* Active Toggle */}
-                        <div className="flex items-center justify-between pt-2 border-t">
-                            <div>
-                                <Label htmlFor="is_active" className="cursor-pointer font-medium text-sm">
-                                    {t('clinic_phones.is_active', 'Active Status')}
-                                </Label>
-                            </div>
-                            <Switch
-                                id="is_active"
-                                checked={formik.values.is_active}
-                                onCheckedChange={(val) => formik.setFieldValue('is_active', val)}
-                            />
-                        </div>
-
-                        <DialogFooter className="pt-4 border-t">
-                            <Button type="button" variant="outline" onClick={handleCloseModal}>
-                                {tc('cancel')}
-                            </Button>
-                            <Button type="submit" disabled={formik.isSubmitting}>
-                                {formik.isSubmitting
-                                    ? tc('processing')
-                                    : editingPhone
-                                    ? tc('save')
-                                    : tc('save')}
-                            </Button>
-                        </DialogFooter>
-                    </form>
-                </DialogContent>
-            </Dialog>
+            <PhoneDialog
+                isModalOpen={isModalOpen}
+                handleCloseModal={handleCloseModal}
+                editingPhone={editingPhone}
+                formik={formik}
+                PHONE_TYPES={PHONE_TYPES}
+            />
 
             {/* Delete Confirmation Dialog */}
-            <Dialog open={Boolean(deletingPhone)} onOpenChange={() => setDeletingPhone(null)}>
-                <DialogContent>
-                    <DialogHeader>
-                        <DialogTitle className="text-destructive flex items-center gap-2">
-                            <AlertCircle className="h-5 w-5" />
-                            {t('clinic_phones.delete', 'Delete Phone Number')}
-                        </DialogTitle>
-                        <DialogDescription>
-                            {t('clinic_phones.delete_confirm', 'Are you sure you want to delete this phone number?')}
-                            {deletingPhone && (
-                                <span className="block mt-2 font-bold font-mono text-foreground">
-                                    {deletingPhone.country_code ? `${deletingPhone.country_code} ` : ''}
-                                    {deletingPhone.phone}{' '}
-                                    {deletingPhone.label ? `(${deletingPhone.label})` : ''}
-                                </span>
-                            )}
-                        </DialogDescription>
-                    </DialogHeader>
-                    <DialogFooter className="gap-2">
-                        <Button
-                            variant="outline"
-                            onClick={() => setDeletingPhone(null)}
-                            disabled={isDeleting}
-                        >
-                            {t('common.cancel', 'Cancel')}
-                        </Button>
-                        <Button
-                            variant="destructive"
-                            onClick={handleDelete}
-                            disabled={isDeleting}
-                        >
-                            {isDeleting ? t('common.deleting', 'Deleting...') : t('common.delete', 'Delete')}
-                        </Button>
-                    </DialogFooter>
-                </DialogContent>
-            </Dialog>
+
+
+            <DeleteDialog
+                showDeleteDialog={Boolean(deletingPhone)}
+                setshowDeleteDialog={setIsDeleting}
+                handleDelete={handleDelete}
+
+            />
         </ClinicLayout>
     );
 }
