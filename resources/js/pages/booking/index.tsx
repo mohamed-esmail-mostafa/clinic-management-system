@@ -165,7 +165,6 @@ export default function BookingPage({
                         setSearchTerm={setSearchTerm}
                         setStatusFilter={setStatusFilter}
                         setTypeFilter={setTypeFilter}
-                        //   setDoctorFilter={setDoctorFilter}
                         handleOpenAdd={handleOpenAdd}
                     />
                 ) : (
