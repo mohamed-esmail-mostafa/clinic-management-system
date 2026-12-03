@@ -38,16 +38,9 @@ class PatientService
     // }
 
 
-    public function getClinicPatients(
-        Clinic $clinic,
-        ?string $search = null,
-        ?string $gender = null,
-        ?string $status = null,
-        int $perPage = 10
-    ): LengthAwarePaginator {
+    public function getClinicPatients(Clinic $clinic,?string $search = null, ?string $gender = null,  ?string $status = null, int $perPage = 10): LengthAwarePaginator {
         return $clinic->patients()
             ->with(['fieldValues.field'])
-
             ->when($search, function ($query) use ($search) {
                 $query->where(function ($q) use ($search) {
                     $q->where('patients.first_name', 'like', "%{$search}%")

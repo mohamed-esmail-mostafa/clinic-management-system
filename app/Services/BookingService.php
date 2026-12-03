@@ -52,13 +52,14 @@ class BookingService
 
     public function createBooking(Clinic $clinic, array $data): Booking
     {
-        
+        $lastQueue = $this->getLastQueueForClinic($clinic->id, $data['appointment_date']);
         $booking = new Booking;
         $booking->clinic_id = $clinic->id;
         $booking->patient_id = ! empty($data['patient_id']) ? $data['patient_id'] : null;
         $booking->name = ! empty($data['name']) ? $data['name'] : null;
         $booking->phone = ! empty($data['phone']) ? $data['phone'] : null;
         $booking->doctor_id = ! empty($data['doctor_id']) ? $data['doctor_id'] : null;
+        $booking->queue_number = ($lastQueue ?? 0) + 1;
         $booking->appointment_date = $data['appointment_date'];
         $booking->appointment_time = $data['appointment_time'];
         $booking->type = $data['type'] ?? 'new';
@@ -159,9 +160,19 @@ class BookingService
             ->when($doctorId && $doctorId !== 'all', function ($query) use ($doctorId) {
                 $query->where('doctor_id', $doctorId);
             })
-            ->orderBy('appointment_time', 'asc')
+            // ->orderBy('appointment_time', 'asc')
+            ->orderBy('queue_number', 'asc')
             ->orderByDesc('id')
             ->paginate($perPage)
             ->withQueryString();
+    }
+
+
+
+    public function getLastQueueForClinic($clinicId,$appointment_date){
+       return Booking::where('clinic_id' , $clinicId)
+                 ->whereDate('appointment_date' , $appointment_date)
+                 ->lockForUpdate()
+                 ->max('queue_number');
     }
 }

@@ -13,45 +13,17 @@ return new class extends Migration
     {
         Schema::create('bookings', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('clinic_id')
-                ->constrained()
-                ->cascadeOnDelete();
-
-            $table->foreignId('patient_id')
-                ->nullable()
-                ->constrained()
-                ->cascadeOnDelete();
-
+            $table->foreignId('clinic_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('patient_id')->nullable()->constrained()->cascadeOnDelete();
             $table->string('name')->nullable();
             $table->string('phone')->nullable();
-
-            $table->foreignId('doctor_id')
-                ->nullable()
-                ->constrained('users')
-                ->cascadeOnDelete();
-
+            $table->foreignId('doctor_id')->nullable()->constrained('users')->cascadeOnDelete();
+            $table->unsignedInteger("queue_number")->nullable();
             $table->date('appointment_date');
-
             $table->time('appointment_time');
-
-            $table->enum('type', [
-                'new',
-                'follow_up',
-            ])->default('new');
-
-            $table->enum('status', [
-                'pending',
-                'confirmed',
-                'completed',
-                'cancelled',
-                'no_show',
-            ])->default('pending');
-
-            $table->enum('booking_source', [
-                'patient',
-                'reception',
-            ]);
-
+            $table->enum('type', ['new','follow_up'])->default('new');
+            $table->enum('status', ['pending', 'confirmed', 'completed','cancelled', 'no_show'])->default('pending');
+            $table->enum('booking_source', ['patient','reception']);
             $table->string('booked_by')->nullable();
             $table->string('payment_method')->default('cash');
             $table->decimal('amount', 10, 2)->default(0);

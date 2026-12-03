@@ -4,8 +4,8 @@ import useImport from '@/hooks/use-import';
 import { CalendarCheck, Filter, Plus } from 'lucide-react';
 import React from 'react'
 
-export default function NoBooking({ stats, setSearchTerm, setStatusFilter, setTypeFilter, setDoctorFilter ,handleOpenAdd}: any) {
-    const { t } = useImport()
+export default function NoBooking({ stats, setSearchTerm, setStatusFilter, setTypeFilter, setDoctorFilter, handleOpenAdd }: any) {
+    const { t, tc, tBooking } = useImport()
     return (
         <Card className="border-dashed py-12 text-center bg-gray-50/50 dark:bg-gray-900/40">
             <CardContent className="flex flex-col items-center justify-center space-y-3">
@@ -14,18 +14,18 @@ export default function NoBooking({ stats, setSearchTerm, setStatusFilter, setTy
                 </div>
                 <h3 className="text-base font-semibold text-gray-900 dark:text-white">
                     {stats.total === 0
-                        ? t('bookings.no_bookings_today')
-                        : t('bookings.no_matching_bookings')}
+                        ? tBooking('no_bookings_today')
+                        : tBooking('no_matching_bookings')}
                 </h3>
                 <p className="text-xs text-muted-foreground max-w-sm">
                     {stats.total === 0
-                        ? t('bookings.no_bookings_today_desc',)
-                        : t('bookings.reset_filters_hint')}
+                        ? tBooking('no_bookings_today_desc',)
+                        : tBooking('reset_filters_hint')}
                 </p>
                 {stats.total === 0 ? (
                     <Button size="sm" onClick={handleOpenAdd} className="gap-1.5 mt-2">
                         <Plus className="h-4 w-4" />
-                        <span>{t('bookings.schedule_today')}</span>
+                        <span>{tBooking('schedule_today')}</span>
                     </Button>
                 ) : (
                     <Button
@@ -40,7 +40,7 @@ export default function NoBooking({ stats, setSearchTerm, setStatusFilter, setTy
                         className="gap-1.5 mt-2"
                     >
                         <Filter className="h-4 w-4" />
-                        <span>{t('common.reset_filters')}</span>
+                        <span>{tc('reset_filters')}</span>
                     </Button>
                 )}
             </CardContent>

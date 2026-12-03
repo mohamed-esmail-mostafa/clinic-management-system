@@ -4,14 +4,14 @@ import { Calendar, CalendarCheck, CheckCircle2, Clock } from 'lucide-react'
 import React from 'react'
 
 export default function AllBookingStats({ stats }: any) {
-    const { t } = useImport()
+    const { t ,tBooking} = useImport()
     return (
         <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <Card className="border-gray-200 dark:border-gray-800 shadow-xs">
                 <CardContent className="p-4 flex items-center justify-between">
                     <div>
                         <p className="text-xs font-medium text-gray-500 dark:text-gray-400">
-                            {t('bookings.total', 'Total Bookings')}
+                            {tBooking('total')}
                         </p>
                         <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">
                             {stats.total}
@@ -27,7 +27,7 @@ export default function AllBookingStats({ stats }: any) {
                 <CardContent className="p-4 flex items-center justify-between">
                     <div>
                         <p className="text-xs font-medium text-gray-500 dark:text-gray-400">
-                            {t('bookings.todays_bookings', "Today's Bookings")}
+                            {tBooking('todays_bookings')}
                         </p>
                         <p className="text-2xl font-bold text-blue-600 dark:text-blue-400 mt-1">
                             {stats.todays}
@@ -43,7 +43,7 @@ export default function AllBookingStats({ stats }: any) {
                 <CardContent className="p-4 flex items-center justify-between">
                     <div>
                         <p className="text-xs font-medium text-gray-500 dark:text-gray-400">
-                            {t('bookings.confirmed_count', 'Confirmed')}
+                            {tBooking('confirmed_count')}
                         </p>
                         <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">
                             {stats.confirmed}
@@ -59,7 +59,7 @@ export default function AllBookingStats({ stats }: any) {
                 <CardContent className="p-4 flex items-center justify-between">
                     <div>
                         <p className="text-xs font-medium text-gray-500 dark:text-gray-400">
-                            {t('bookings.pending_count', 'Pending')}
+                            {tBooking('pending_count')}
                         </p>
                         <p className="text-2xl font-bold text-amber-600 dark:text-amber-400 mt-1">
                             {stats.pending}

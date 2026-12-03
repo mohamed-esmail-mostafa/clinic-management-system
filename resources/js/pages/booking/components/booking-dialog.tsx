@@ -23,27 +23,28 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
+import InputError from '@/components/input-error';
 
 
 export default function BookingDialog({ isAddModalOpen, setIsAddModalOpen, patientType, editingBooking ,setPatientType , doctors , handleCloseModal , patientList,todayStr}: any) {
-    const { t ,tc} = useImport()
+    const { t ,tc , tBooking } = useImport()
     const { authClinic } = useAuthClinics()
 
 
 
     const validationSchema = Yup.object({
-        appointment_date: Yup.string().required(t('common.required', 'This field is required')),
-        appointment_time: Yup.string().required(t('common.required', 'This field is required')),
-        type: Yup.string().required(t('common.required', 'This field is required')),
-        status: Yup.string().required(t('common.required', 'This field is required')),
+        appointment_date: Yup.string().required(tc('required')),
+        appointment_time: Yup.string().required(tc('required')),
+        type: Yup.string().required(t('required')),
+        status: Yup.string().required(t('required')),
         patient_id: Yup.string().when([], {
             is: () => patientType === 'registered',
-            then: (schema) => schema.required(t('common.required', 'This field is required')),
+            then: (schema) => schema.required(t('required')),
             otherwise: (schema) => schema.nullable(),
         }),
         name: Yup.string().when([], {
             is: () => patientType === 'unregistered',
-            then: (schema) => schema.required(t('common.required', 'This field is required')),
+            then: (schema) => schema.required(t('required')),
             otherwise: (schema) => schema.nullable(),
         }),
     });
@@ -72,7 +73,7 @@ export default function BookingDialog({ isAddModalOpen, setIsAddModalOpen, patie
         validationSchema,
         onSubmit: (values, { setSubmitting, resetForm }) => {
             if (!authClinic.slug) {
-                toast.error(t('bookings.missing_clinic_slug', 'Clinic slug is missing.'));
+                toast.error(tBooking('missing_clinic_slug'));
                 setSubmitting(false);
                 return;
             }
@@ -90,7 +91,7 @@ export default function BookingDialog({ isAddModalOpen, setIsAddModalOpen, patie
             if (editingBooking) {
                 router.put(`/clinic/${authClinic.slug}/booking/${editingBooking.id}`, payload as any, {
                     onSuccess: () => {
-                        toast.success(t('bookings.updated_success', 'Booking updated successfully!'));
+                        toast.success(tBooking('.updated_success'));
                         handleCloseModal();
                     },
                     onError: (errors) => {
@@ -101,7 +102,7 @@ export default function BookingDialog({ isAddModalOpen, setIsAddModalOpen, patie
             } else {
                 router.post(`/clinic/${authClinic.slug}/booking`, payload as any, {
                     onSuccess: () => {
-                        toast.success(t('bookings.created_success', 'Booking created successfully!'));
+                        toast.success(tBooking('created_success'));
                         handleCloseModal();
                         resetForm();
                     },
@@ -119,13 +120,13 @@ export default function BookingDialog({ isAddModalOpen, setIsAddModalOpen, patie
                 <DialogHeader>
                     <DialogTitle>
                         {editingBooking
-                            ? t('bookings.edit', 'Edit Booking')
-                            : t('bookings.add_new', 'Add New Booking')}
+                            ? tBooking('edit')
+                            : tBooking('add_new')}
                     </DialogTitle>
                     <DialogDescription>
                         {editingBooking
-                            ? t('bookings.edit_description', 'Update appointment details.')
-                            : t('bookings.add_description', 'Schedule an appointment for today.')}
+                            ? tBooking('edit_description')
+                            : tBooking('add_description')}
                     </DialogDescription>
                 </DialogHeader>
 
@@ -134,7 +135,7 @@ export default function BookingDialog({ isAddModalOpen, setIsAddModalOpen, patie
                     {!editingBooking && (
                         <div className="space-y-1.5">
                             <Label className="text-xs font-semibold">
-                                {t('bookings.patient_type', 'Registration Type')}
+                                {tBooking('patient_type')}
                             </Label>
                             <div className="grid grid-cols-2 gap-2">
                                 <Button
@@ -148,7 +149,7 @@ export default function BookingDialog({ isAddModalOpen, setIsAddModalOpen, patie
                                         formik.setFieldValue('phone', '');
                                     }}
                                 >
-                                    {t('bookings.registered_patient', 'Registered Patient')}
+                                    {tBooking('registered_patient')}
                                 </Button>
                                 <Button
                                     type="button"
@@ -160,7 +161,7 @@ export default function BookingDialog({ isAddModalOpen, setIsAddModalOpen, patie
                                         formik.setFieldValue('patient_id', '');
                                     }}
                                 >
-                                    {t('bookings.unregistered_patient', 'Walk-in / Unregistered')}
+                                    {tBooking('unregistered_patient')}
                                 </Button>
                             </div>
                         </div>
@@ -170,14 +171,14 @@ export default function BookingDialog({ isAddModalOpen, setIsAddModalOpen, patie
                     {patientType === 'registered' ? (
                         <div className="space-y-1.5">
                             <Label htmlFor="patient_id" className="text-xs font-semibold">
-                                {t('bookings.select_patient', 'Select Patient')} *
+                                {tBooking('select_patient')} *
                             </Label>
                             <Select
                                 value={formik.values.patient_id ? String(formik.values.patient_id) : ''}
                                 onValueChange={(val) => formik.setFieldValue('patient_id', val)}
                             >
                                 <SelectTrigger className="h-9 text-xs w-full">
-                                    <SelectValue placeholder={t('bookings.select_patient', 'Select Patient')} />
+                                    <SelectValue placeholder={tBooking('select_patient')} />
                                 </SelectTrigger>
                                 <SelectContent className="max-h-56">
                                     {patientList.map((p:any) => (
@@ -189,7 +190,7 @@ export default function BookingDialog({ isAddModalOpen, setIsAddModalOpen, patie
                                 </SelectContent>
                             </Select>
                             {formik.touched.patient_id && formik.errors.patient_id && (
-                                <p className="text-xs text-red-500">{formik.errors.patient_id}</p>
+                                <InputError message={formik.errors.patient_id} />
                             )}
                         </div>
                     ) : (
@@ -197,41 +198,41 @@ export default function BookingDialog({ isAddModalOpen, setIsAddModalOpen, patie
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div className="space-y-1.5">
                                 <Label htmlFor="name" className="text-xs font-semibold">
-                                    {t('bookings.patient_name', 'Patient Name')} *
+                                    {t('patient_name')} *
                                 </Label>
                                 <Input
                                     id="name"
                                     name="name"
-                                    placeholder={t('bookings.enter_patient_name', 'Full name')}
+                                    placeholder={tBooking('enter_patient_name')}
                                     value={formik.values.name}
                                     onChange={formik.handleChange}
-                                    className="h-9 text-xs"
+                                
                                 />
                                 {formik.touched.name && formik.errors.name && (
-                                    <p className="text-xs text-red-500">{formik.errors.name}</p>
+                                    <InputError message={formik.errors.name} />
                                 )}
                             </div>
                             <div className="space-y-1.5">
                                 <Label htmlFor="phone" className="text-xs font-semibold">
-                                    {t('bookings.patient_phone', 'Phone Number')}
+                                    {tBooking('patient_phone')}
                                 </Label>
                                 <Input
                                     id="phone"
                                     name="phone"
-                                    placeholder={t('bookings.enter_patient_phone', 'Phone number')}
+                                    placeholder={tBooking('.enter_patient_phone')}
                                     value={formik.values.phone}
                                     onChange={formik.handleChange}
-                                    className="h-9 text-xs"
+                                    
                                 />
                             </div>
                         </div>
                     )}
 
                     {/* Doctor Selection */}
-                    {doctors.length > 0 && (
+                    {/* {doctors.length > 0 && (
                         <div className="space-y-1.5">
                             <Label htmlFor="doctor_id" className="text-xs font-semibold">
-                                {t('bookings.doctor', 'Doctor')}
+                                {tBooking('doctor')}
                             </Label>
                             <Select
                                 value={formik.values.doctor_id ? String(formik.values.doctor_id) : 'none'}
@@ -240,7 +241,7 @@ export default function BookingDialog({ isAddModalOpen, setIsAddModalOpen, patie
                                 }
                             >
                                 <SelectTrigger className="h-9 text-xs w-full">
-                                    <SelectValue placeholder={t('bookings.select_doctor', 'Select Doctor')} />
+                                    <SelectValue placeholder={tBooking('select_doctor')} />
                                 </SelectTrigger>
                                 <SelectContent>
                                     <SelectItem value="none">
@@ -254,13 +255,13 @@ export default function BookingDialog({ isAddModalOpen, setIsAddModalOpen, patie
                                 </SelectContent>
                             </Select>
                         </div>
-                    )}
+                    )} */}
 
                     {/* Date & Time */}
                     <div className="grid grid-cols-2 gap-3">
                         <div className="space-y-1.5">
                             <Label htmlFor="appointment_date" className="text-xs font-semibold">
-                                {t('bookings.appointment_date', 'Date')} *
+                                {tBooking('appointment_date')} *
                             </Label>
                             <Input
                                 id="appointment_date"
@@ -268,7 +269,7 @@ export default function BookingDialog({ isAddModalOpen, setIsAddModalOpen, patie
                                 type="date"
                                 value={formik.values.appointment_date}
                                 onChange={formik.handleChange}
-                                className="h-9 text-xs"
+                               
                             />
                             {formik.touched.appointment_date && formik.errors.appointment_date && (
                                 <p className="text-xs text-red-500">{formik.errors.appointment_date}</p>
@@ -276,7 +277,7 @@ export default function BookingDialog({ isAddModalOpen, setIsAddModalOpen, patie
                         </div>
                         <div className="space-y-1.5">
                             <Label htmlFor="appointment_time" className="text-xs font-semibold">
-                                {t('bookings.appointment_time', 'Time')} *
+                                {tBooking('appointment_time')} *
                             </Label>
                             <Input
                                 id="appointment_time"
@@ -296,7 +297,7 @@ export default function BookingDialog({ isAddModalOpen, setIsAddModalOpen, patie
                     <div className="grid grid-cols-2 gap-3">
                         <div className="space-y-1.5">
                             <Label className="text-xs font-semibold">
-                                {t('bookings.type', 'Booking Type')} *
+                                {tBooking('type')} *
                             </Label>
                             <Select
                                 value={formik.values.type}
@@ -307,17 +308,17 @@ export default function BookingDialog({ isAddModalOpen, setIsAddModalOpen, patie
                                 </SelectTrigger>
                                 <SelectContent>
                                     <SelectItem value="new">
-                                        {t('bookings.type_new', 'New Examination')}
+                                        {tBooking('type_new')}
                                     </SelectItem>
                                     <SelectItem value="follow_up">
-                                        {t('bookings.type_follow_up', 'Follow-up')}
+                                        {tBooking('type_follow_up')}
                                     </SelectItem>
                                 </SelectContent>
                             </Select>
                         </div>
                         <div className="space-y-1.5">
                             <Label className="text-xs font-semibold">
-                                {t('bookings.status', 'Status')} *
+                                {tBooking('status')} *
                             </Label>
                             <Select
                                 value={formik.values.status}
@@ -328,19 +329,19 @@ export default function BookingDialog({ isAddModalOpen, setIsAddModalOpen, patie
                                 </SelectTrigger>
                                 <SelectContent>
                                     <SelectItem value="pending">
-                                        {t('bookings.status_pending', 'Pending')}
+                                        {tBooking('status_pending')}
                                     </SelectItem>
                                     <SelectItem value="confirmed">
-                                        {t('bookings.status_confirmed', 'Confirmed')}
+                                        {tBooking('status_confirmed')}
                                     </SelectItem>
                                     <SelectItem value="completed">
-                                        {t('bookings.status_completed', 'Completed')}
+                                        {tBooking('status_completed')}
                                     </SelectItem>
                                     <SelectItem value="cancelled">
-                                        {t('bookings.status_cancelled', 'Cancelled')}
+                                        {tBooking('status_cancelled')}
                                     </SelectItem>
                                     <SelectItem value="no_show">
-                                        {t('bookings.status_no_show', 'No Show')}
+                                        {tBooking('status_no_show')}
                                     </SelectItem>
                                 </SelectContent>
                             </Select>
@@ -351,7 +352,7 @@ export default function BookingDialog({ isAddModalOpen, setIsAddModalOpen, patie
                     <div className="grid grid-cols-2 gap-3">
                         <div className="space-y-1.5">
                             <Label className="text-xs font-semibold">
-                                {t('bookings.payment_method', 'Payment Method')}
+                                {tBooking('payment_method')}
                             </Label>
                             <Select
                                 value={formik.values.payment_method || 'cash'}
@@ -361,16 +362,16 @@ export default function BookingDialog({ isAddModalOpen, setIsAddModalOpen, patie
                                     <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem value="cash">{t('bookings.payment_cash', 'Cash')}</SelectItem>
-                                    <SelectItem value="card">{t('bookings.payment_card', 'Card / POS')}</SelectItem>
-                                    <SelectItem value="insurance">{t('bookings.payment_insurance', 'Insurance')}</SelectItem>
-                                    <SelectItem value="other">{t('bookings.payment_other', 'Other')}</SelectItem>
+                                    <SelectItem value="cash">{tBooking('payment_cash')}</SelectItem>
+                                    <SelectItem value="card">{tBooking('payment_card')}</SelectItem>
+                                    <SelectItem value="insurance">{tBooking('payment_insurance')}</SelectItem>
+                                    <SelectItem value="other">{tBooking('payment_other')}</SelectItem>
                                 </SelectContent>
                             </Select>
                         </div>
                         <div className="space-y-1.5">
                             <Label htmlFor="amount" className="text-xs font-semibold">
-                                {t('bookings.amount', 'Amount')}
+                                {tBooking('amount')}
                             </Label>
                             <Input
                                 id="amount"
@@ -380,7 +381,7 @@ export default function BookingDialog({ isAddModalOpen, setIsAddModalOpen, patie
                                 step="0.01"
                                 value={formik.values.amount}
                                 onChange={formik.handleChange}
-                                className="h-9 text-xs"
+                            
                             />
                         </div>
                     </div>
@@ -388,15 +389,15 @@ export default function BookingDialog({ isAddModalOpen, setIsAddModalOpen, patie
                     {/* Notes */}
                     <div className="space-y-1.5">
                         <Label htmlFor="notes" className="text-xs font-semibold">
-                            {t('bookings.notes', 'Notes / Remarks')}
+                            {tBooking('notes')}
                         </Label>
                         <Input
                             id="notes"
                             name="notes"
-                            placeholder={t('bookings.notes_placeholder', 'Optional clinical or reception notes')}
+                            placeholder={tBooking('notes_placeholder')}
                             value={formik.values.notes || ''}
                             onChange={formik.handleChange}
-                            className="h-9 text-xs"
+                            
                         />
                     </div>
 

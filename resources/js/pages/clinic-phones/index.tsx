@@ -64,7 +64,7 @@ const PHONE_TYPES = [
 ];
 
 export default function ClinicPhones({ clinic, phones = [] }: Props) {
-    const { t } = useImport();
+    const { t , tc} = useImport();
     const { authClinic } = useAuthClinics();
     const clinicSlug = clinic?.slug || authClinic?.slug;
 
@@ -102,14 +102,14 @@ export default function ClinicPhones({ clinic, phones = [] }: Props) {
 
     // Formik & Yup
     const validationSchema = Yup.object({
-        phone: Yup.string().trim().required(t('common.required', 'This field is required')),
+        phone: Yup.string().trim().required(tc('required')),
         country_code: Yup.string().nullable(),
-        type: Yup.string().required(t('common.required', 'This field is required')),
+        type: Yup.string().required(tc('required')),
         label: Yup.string().nullable(),
         is_whatsapp: Yup.boolean().default(false),
         is_primary: Yup.boolean().default(false),
         is_active: Yup.boolean().default(true),
-        sort_order: Yup.number().typeError(t('common.number_required', 'Must be a number')).min(0).default(0),
+        sort_order: Yup.number().typeError(tc('number_required')).min(0).default(0),
     });
 
     const initialValues: ClinicPhoneFormValues = {
@@ -138,11 +138,11 @@ export default function ClinicPhones({ clinic, phones = [] }: Props) {
                 // Update Phone
                 router.put(`/clinic/${clinicSlug}/phones/${editingPhone.id}`, values as any, {
                     onSuccess: () => {
-                        toast.success(t('clinic_phones.updated_success', 'Phone number updated successfully!'));
+                        toast.success(t('clinic_phones.updated_success'));
                         handleCloseModal();
                     },
                     onError: (errors) => {
-                        toast.error((Object.values(errors)[0] as string) || 'Error updating phone number');
+                        toast.error((Object.values(errors)[0] as string));
                     },
                     onFinish: () => setSubmitting(false),
                 });
@@ -150,12 +150,12 @@ export default function ClinicPhones({ clinic, phones = [] }: Props) {
                 // Create Phone
                 router.post(`/clinic/${clinicSlug}/phones`, values as any, {
                     onSuccess: () => {
-                        toast.success(t('clinic_phones.created_success', 'Phone number added successfully!'));
+                        toast.success(t('clinic_phones.created_success'));
                         handleCloseModal();
                         resetForm();
                     },
                     onError: (errors) => {
-                        toast.error((Object.values(errors)[0] as string) || 'Error adding phone number');
+                        toast.error((Object.values(errors)[0] as string) );
                     },
                     onFinish: () => setSubmitting(false),
                 });
@@ -451,8 +451,8 @@ export default function ClinicPhones({ clinic, phones = [] }: Props) {
                                             onCheckedChange={() => handleToggleStatus(item)}
                                             title={
                                                 item.is_active
-                                                    ? t('common.active', 'Active')
-                                                    : t('common.inactive', 'Inactive')
+                                                    ? t('active')
+                                                    : t('inactive')
                                             }
                                         />
                                     </div>
@@ -506,8 +506,8 @@ export default function ClinicPhones({ clinic, phones = [] }: Props) {
                                             }`}
                                         >
                                             {item.is_active
-                                                ? t('common.active', 'Active')
-                                                : t('common.inactive', 'Inactive')}
+                                                ? tc('active')
+                                                : tc('inactive')}
                                         </Badge>
                                     </div>
                                 </div>
@@ -521,7 +521,7 @@ export default function ClinicPhones({ clinic, phones = [] }: Props) {
                                         className="h-8 text-xs gap-1"
                                     >
                                         <Pencil className="h-3.5 w-3.5" />
-                                        <span>{t('common.edit')}</span>
+                                        <span>{tc('edit')}</span>
                                     </Button>
                                     <Button
                                         variant="ghost"
@@ -530,7 +530,7 @@ export default function ClinicPhones({ clinic, phones = [] }: Props) {
                                         className="h-8 text-xs text-destructive hover:text-destructive gap-1"
                                     >
                                         <Trash2 className="h-3.5 w-3.5" />
-                                        <span>{t('common.delete', 'Delete')}</span>
+                                        <span>{tc('delete')}</span>
                                     </Button>
                                 </div>
                             </Card>
@@ -690,14 +690,14 @@ export default function ClinicPhones({ clinic, phones = [] }: Props) {
 
                         <DialogFooter className="pt-4 border-t">
                             <Button type="button" variant="outline" onClick={handleCloseModal}>
-                                {t('common.cancel', 'Cancel')}
+                                {tc('cancel')}
                             </Button>
                             <Button type="submit" disabled={formik.isSubmitting}>
                                 {formik.isSubmitting
-                                    ? t('common.processing', 'Processing...')
+                                    ? tc('processing')
                                     : editingPhone
-                                    ? t('common.save', 'Save Changes')
-                                    : t('common.save', 'Add Phone Number')}
+                                    ? tc('save')
+                                    : tc('save')}
                             </Button>
                         </DialogFooter>
                     </form>

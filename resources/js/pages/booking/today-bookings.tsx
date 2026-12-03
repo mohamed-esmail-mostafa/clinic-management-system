@@ -47,18 +47,11 @@ interface Props {
 }
 
 export default function TodayBookingsPage({ bookings, patients, doctors = [], filters, stats: serverStats }: Props) {
-
-
-    const { t, isRtl } = useImport();
+    const { t, isRtl, tBooking,tc } = useImport();
     const { authClinic } = useAuthClinics()
     const bookingList = bookings.data;
 
-    const {
-        links: paginationLinks,
-        from: paginationFrom,
-        to: paginationTo,
-        total: paginationTotal,
-    } = bookings;
+    const { links: paginationLinks, from: paginationFrom, to: paginationTo, total: paginationTotal } = bookings;
     const {
         searchTerm,
         setSearchTerm,
@@ -69,30 +62,19 @@ export default function TodayBookingsPage({ bookings, patients, doctors = [], fi
         typeFilter,
         setTypeFilter,
         isRefreshing,
-        patientType, 
+        patientType,
         setPatientType,
-        setIsRefreshing ,
+        setIsRefreshing,
         stats
     } = useBookingSearch({
-            filters,
-            serverStats,
-            bookingList
-        })
+        filters,
+        serverStats,
+        bookingList
+    })
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
     const [editingBooking, setEditingBooking] = useState<Booking | null>(null);
     const todayStr = getTodayDate();
     const formattedToday = formatToday(isRtl);
-
-
-
-
-
-
-
-
-
-
-
 
     const patientList = useMemo(() => {
         const list = patients.data;
@@ -144,7 +126,7 @@ export default function TodayBookingsPage({ bookings, patients, doctors = [], fi
             only: ['bookings', 'stats'],
             onFinish: () => {
                 setIsRefreshing(false);
-                toast.success(t('common.refreshed', 'Data refreshed'));
+                toast.success(tc('refreshed'));
             },
         });
     };
@@ -154,12 +136,12 @@ export default function TodayBookingsPage({ bookings, patients, doctors = [], fi
 
 
     return (
-        <ClinicLayout title={t('bookings.todays_bookings', "Today's Bookings")}>
+        <ClinicLayout title={tBooking('todays_bookings')}>
             <div className="space-y-6 w-full max-w-full">
                 {/* Page Header */}
                 <PageHeader
-                    title={t('bookings.todays_bookings', "Today's Bookings")}
-                    subtitle={`${formattedToday} • ${stats.total} ${t('bookings.scheduled_appointments', 'scheduled appointments')}`}
+                    title={tBooking('todays_bookings')}
+                    subtitle={`${formattedToday} • ${stats.total} ${tBooking('scheduled_appointments')}`}
                     icon={<CalendarCheck className="h-6 w-6 text-primary" />}
                     count={stats.total}
                 >
@@ -168,7 +150,7 @@ export default function TodayBookingsPage({ bookings, patients, doctors = [], fi
                             <Link href={`/clinic/${authClinic?.slug}/booking`}>
                                 <Button variant="outline" size="sm" className="h-9 gap-1.5">
                                     <CalendarDays className="h-4 w-4 text-muted-foreground" />
-                                    <span>{t('bookings.view_all_bookings', 'All Bookings')}</span>
+                                    <span>{tBooking('view_all_bookings')}</span>
                                 </Button>
                             </Link>
                         )}
@@ -180,17 +162,20 @@ export default function TodayBookingsPage({ bookings, patients, doctors = [], fi
                             disabled={isRefreshing}
                         >
                             <RotateCw className={`h-4 w-4 text-muted-foreground ${isRefreshing ? 'animate-spin' : ''}`} />
-                            <span className="hidden sm:inline">{t('common.refresh', 'Refresh')}</span>
+                            <span className="hidden sm:inline">{tc('refresh')}</span>
                         </Button>
                         <Button size="sm" className="h-9 gap-1.5" onClick={handleOpenAdd}>
                             <Plus className="h-4 w-4" />
-                            <span>{t('bookings.add_new', 'Add Booking')}</span>
+                            <span>{tBooking('add_new')}</span>
                         </Button>
                     </div>
                 </PageHeader>
 
                 {/* booking stats */}
-                <BookingStats statusFilter={statusFilter} setStatusFilter={setStatusFilter} stats={stats} />
+                <BookingStats 
+                 statusFilter={statusFilter} 
+                 setStatusFilter={setStatusFilter} 
+                 stats={stats} />
 
                 {/* Progress bar if bookings exist */}
                 {stats.total > 0 && (

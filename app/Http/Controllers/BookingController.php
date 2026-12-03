@@ -33,8 +33,8 @@ class BookingController extends Controller
             date: $request->input('date'),
             perPage: (int) $request->input('per_page', 10),
         );
-        $patients = $this->patient_service->getClinicPatients($clinic);
-        $doctors = $clinic->users;
+        $patients = $this->clinic_service->getClinicPatients(slug:$slug);
+        
 
         $today = Carbon::today()->toDateString();
         $stats = [
@@ -45,10 +45,8 @@ class BookingController extends Controller
         ];
 
         return Inertia::render('booking/index', [
-            'clinic' => $clinic,
             'bookings' => $bookings,
             'patients' => $patients,
-            'doctors' => $doctors,
             'filters' => [
                 'search' => $request->input('search', ''),
                 'status' => $request->input('status', 'all'),
@@ -61,7 +59,6 @@ class BookingController extends Controller
 
     public function store(StoreBookingRequest $request, string $slug): RedirectResponse
     {
-    
         $clinic = $this->clinic_service->getClinic($slug);
         $this->booking_service->createBooking($clinic, $request->validated());
         return redirect()->back();
@@ -141,11 +138,7 @@ class BookingController extends Controller
     public function create_booking_page(Request $request,string $slug)
     {
         $clinic = $this->clinic_service->getClinic($slug);
-        $working_days = $clinic->workingHours;
-
-        // dd($slug);
-        // dd($request->day);
-       
+        $working_days = $clinic->workingHours;   
         return Inertia::render('booking/create', [
             "working_days" => $working_days
         ]);

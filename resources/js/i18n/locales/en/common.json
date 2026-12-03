@@ -43,5 +43,7 @@
     "removing": "Removing...",
     "invalid_email": "Invalid email address",
     "min_characters": "Password must be at least 8 characters",
-    "clear_filters": " Clear Filter "
+    "clear_filters": " Clear Filter ",
+    "delete-title":"Delete This Item",
+    "delete-description":"Are You Sure That You Want Delete This item ? "
   }

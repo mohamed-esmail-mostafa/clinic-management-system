@@ -12,7 +12,6 @@ import { registerSW } from 'virtual:pwa-register';
 const appName = import.meta.env.VITE_APP_NAME || 'عيادتي';
 
 
-
 registerSW({
     immediate: true,
 

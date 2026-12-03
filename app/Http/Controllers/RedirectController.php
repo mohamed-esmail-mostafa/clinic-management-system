@@ -32,7 +32,7 @@ class RedirectController extends Controller
 
         switch ($user->role?->slug ?? '') {
             case 'admin':
-                return redirect()->route('admin.website-settings.index');
+                return redirect()->route('admin.dashboard');
             case 'doctor':
                 return redirect()->route('clinics.overview');
             case 'user':

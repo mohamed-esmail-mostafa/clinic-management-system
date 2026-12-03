@@ -27,6 +27,7 @@ class Booking extends Model
         'payment_method',
         'amount',
         'notes',
+        'queue_number'
     ];
 
     protected function casts(): array

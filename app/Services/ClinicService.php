@@ -213,6 +213,39 @@ class ClinicService
             ->get();
     }
 
+
+// public function getClinicEmployees(
+//     Clinic $clinic,
+//     array $columns = ['id', 'clinic_id', 'user_id', 'role_id'],
+//     array $relations = [
+//         'user:id,name,email,phone',
+//         'role:id,name',
+//     ],
+//     ?string $search = null,
+//     array $searchColumns = ['name', 'email', 'phone'],
+//     ?int $roleId = null,
+//     int $perPage = 10
+// ) {
+//     return $clinic->clinicUsers()
+//         ->select($columns)
+//         ->with($relations)
+//         ->when($roleId, function ($query) use ($roleId) {
+//             $query->where('role_id', $roleId);
+//         })
+//         ->when($search && $searchColumns, function ($query) use ($search, $searchColumns) {
+//             $query->whereHas('user', function ($q) use ($search, $searchColumns) {
+//                 $q->where(function ($subQuery) use ($search, $searchColumns) {
+//                     foreach ($searchColumns as $column) {
+//                         $subQuery->orWhere($column, 'LIKE', "%{$search}%");
+//                     }
+//                 });
+//             });
+//         })
+//         ->paginate($perPage)
+//         ->withQueryString();
+// }
+
+
     public function updateClinicUserRole(Clinic $clinic, int $userId, int $roleId): bool
     {
         User::where('id', $userId)->update([
@@ -246,4 +279,40 @@ class ClinicService
 
         return $slug;
     }
+
+
+    public function getClinicPatients(
+        string $slug ,
+        ?string $search = null,
+        ?string $gender = null,
+        ?string $status = null, 
+        array $relations =[], 
+        array $columns = ["*"] , 
+        array $counts =[]){
+       return $this->getClinic($slug)
+            ->patients()
+            ->select($columns)
+             ->when($search, function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('patients.first_name', 'like', "%{$search}%")
+                        ->orWhere('patients.last_name', 'like', "%{$search}%")
+                        ->orWhere('patients.phone', 'like', "%{$search}%");
+                });
+            })
+
+            ->when($gender && $gender !== 'all', function ($query) use ($gender) {
+                $query->where('patients.gender', $gender);
+            })
+
+            ->when($status && $status !== 'all', function ($query) use ($status) {
+                $query->where('patients.is_active', $status === 'active');
+            })
+            ->with($relations)
+            ->withCount($counts)
+            ->paginate(10)
+            ->withQueryString();   
+    }
+
+
+ 
 }

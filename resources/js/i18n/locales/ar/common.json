@@ -44,5 +44,7 @@
   "removing": "جاري الإزالة...",
   "invalid_email": "بريد إلكتروني غير صالح",
   "min_characters": "كلمة المرور يجب ألا تقل عن 8 أحرف",
-  "clear_filters": " مسح الفلاتر "
+  "clear_filters": " مسح الفلاتر ",
+  "delete-title":" مسح هذا العنصر ",
+  "delete-description":" هل انت متآكد من مسح هذا العنصر ؟   "
 }

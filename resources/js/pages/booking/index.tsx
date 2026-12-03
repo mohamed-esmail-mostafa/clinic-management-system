@@ -4,7 +4,7 @@ import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { Booking, PaginatedBookings } from '@/types/booking';
 import { PaginatedPatients } from '@/types/patient';
 import { User } from '@/types/auth';
-import { router } from '@inertiajs/react';
+import { Head, router } from '@inertiajs/react';
 import useImport from '@/hooks/use-import';
 import { Button } from '@/components/ui/button';
 import BookingCard from './components/booking-card';
@@ -21,7 +21,6 @@ import { formatToday, getTodayDate } from '@/utils/date';
 interface Props {
     bookings: PaginatedBookings;
     patients: PaginatedPatients;
-    doctors?: User[];
     filters?: {
         search?: string;
         status?: string;
@@ -39,32 +38,15 @@ interface Props {
 }
 
 export default function BookingPage({
-    bookings, patients, doctors = [], filters, stats: serverStats
+    bookings, patients, filters, stats: serverStats
 }: Props) {
-    const { t, isRtl } = useImport();
+    const { t, isRtl , tBooking } = useImport();
     const { authClinic } = useAuthClinics()
     const bookingList = bookings.data;
-
-    const {
-        links: paginationLinks,
-        from: paginationFrom,
-        to: paginationTo,
-        total: paginationTotal,
-    } = bookings;
-    const displayBookings = bookingList;
-
-
+   
 
     const patientList = useMemo(() => {
         const list = patients.data;
-
-        // if (
-        //     editingBooking?.patient &&
-        //     !list.some((patient) => patient.id === editingBooking.patient?.id)
-        // ) {
-        //     return [editingBooking.patient, ...list];
-        // }
-
         return list;
     }, [patients.data]);
 
@@ -91,11 +73,7 @@ export default function BookingPage({
     const [editingBooking, setEditingBooking] = useState<Booking | null>(null);
 
     const todayStr = getTodayDate();
-    const formattedToday = formatToday(isRtl);
-
-
-
-
+   
     // Debounced Backend Search & Filter query dispatch
     const isInitialMount = useRef(true);
 
@@ -146,18 +124,19 @@ export default function BookingPage({
 
 
     return (
-        <ClinicLayout title={t('bookings.title', 'Bookings & Appointments')}>
+        <ClinicLayout title={tBooking('title')}>
+            <Head title={tBooking('title')} />
             <div className="space-y-6">
                 {/* Header */}
                 <PageHeader
                     icon={<CalendarDays className="h-7 w-7 text-primary" />}
-                    title={t('bookings.title', 'Bookings & Appointments')}
+                    title={tBooking('title')}
                     count={stats.total}
-                    subtitle={t('bookings.subtitle', 'Manage clinic appointments, patient schedules, and booking statuses.')}
+                    subtitle={tBooking('subtitle')}
                 >
                     <Button onClick={handleOpenAdd} className="gap-2 w-full ">
                         <Plus className="h-4 w-4" />
-                        {t('bookings.add_new', 'Add New Booking')}
+                        {tBooking('add_new')}
                     </Button>
                 </PageHeader>
 
@@ -180,7 +159,7 @@ export default function BookingPage({
                 />
 
                 {/* Responsive: Mobile Cards & Desktop TanStack Table */}
-                {bookingList.length === 0 ? (
+                {bookings?.data?.length === 0 ? (
                     <NoBooking
                         stats={stats}
                         setSearchTerm={setSearchTerm}
@@ -194,7 +173,7 @@ export default function BookingPage({
 
 
                         <div className=" grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
-                            {displayBookings.map((booking, index) => (
+                            {bookings?.data?.map((booking, index) => (
                                 <BookingCard
                                     key={booking.id}
                                     booking={booking}
@@ -203,19 +182,13 @@ export default function BookingPage({
                             ))}
                         </div>
 
-                        {/* <div className="space-y-3">
-                            {displayBookings.map((booking, index) => (
-                                <BookingCard booking={booking} index={index} />
-                            ))}
-                        </div> */}
-
                         {/* Pagination Controls */}
                         <div className="pt-2">
                             <Pagination
-                                links={paginationLinks}
-                                from={paginationFrom ?? undefined}
-                                to={paginationTo ?? undefined}
-                                total={paginationTotal}
+                                links={bookings.links}
+                                from={bookings.from ?? undefined}
+                                to={bookings.to ?? undefined}
+                                total={bookings.total}
                             />
                         </div>
                     </div>
@@ -230,7 +203,6 @@ export default function BookingPage({
                 patientType={patientType}
                 editingBooking={editingBooking}
                 setPatientType={setPatientType}
-                doctors={doctors}
                 handleCloseModal={handleCloseModal}
                 patientList={patientList}
                 todayStr={todayStr}
